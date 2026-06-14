@@ -8,3 +8,11 @@ venv/
 node_modules/
 .DS_Store
 *.log
+*.pptx
+*.md
+!README.md
+
+backend/app/data/
+docs/
+presentation/
+submission/
