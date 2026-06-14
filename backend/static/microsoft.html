@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentinel AI | Microsoft Integration Readiness v0.8</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232f81f7'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='16' font-weight='900' fill='white' font-family='Arial'>S</text></svg>">
+  <style>
+    :root{color-scheme:dark;--bg:#07111f;--card:#0e1c31;--text:#eef6ff;--muted:#9db3c7;--line:#28415e;--accent:#5eead4;--ok:#86efac;--warn:#fbbf24}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top left,#123257,#07111f 45%);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text)}header{padding:34px 40px 18px;border-bottom:1px solid var(--line)}main{padding:24px 40px 48px;display:grid;gap:18px}h1{margin:0 0 8px;font-size:34px;letter-spacing:-.03em}.subtitle{color:var(--muted);max-width:1120px;line-height:1.55}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card{background:linear-gradient(180deg,var(--card),#0a1728);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.22)}.metric{font-size:32px;font-weight:800;margin:8px 0}.muted{color:var(--muted)}.ok{color:var(--ok)}.accent{color:var(--accent)}button{background:#2563eb;color:white;border:0;border-radius:12px;padding:12px 15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}button.good{background:#0f766e}button.secondary{background:#334155}pre{white-space:pre-wrap;word-break:break-word;background:#06101c;border:1px solid #1d314a;padding:14px;border-radius:12px;max-height:420px;overflow:auto;color:#dbeafe}table{width:100%;border-collapse:collapse}td,th{padding:9px 8px;border-bottom:1px solid #223954;text-align:left;vertical-align:top}th{color:#cbd5e1;font-size:13px;text-transform:uppercase;letter-spacing:.05em}.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:#153456;border:1px solid #2a5683;font-size:12px;color:#bfdbfe}.callout{border-left:4px solid var(--accent);padding:12px 14px;background:#092035;border-radius:12px;color:#dffafe}@media(max-width:900px){.grid,.two{grid-template-columns:1fr}header,main{padding-left:18px;padding-right:18px}}
+    .sitenav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 40px 8px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.15)}.sitenav a{color:var(--muted);font-size:13px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:10px;border:1px solid transparent;transition:background .15s,color .15s}.sitenav a:hover,.sitenav a.active{background:rgba(94,234,212,.10);color:var(--accent);border-color:rgba(94,234,212,.28)}@media(max-width:900px){.sitenav{padding:10px 18px}}
+  </style>
+</head>
+<body>
+<nav class="sitenav">
+  <a href="/dashboard">Dashboard</a>
+  <a href="/judge">Judge Mode</a>
+  <a href="/microsoft" class="active">Microsoft Evidence</a>
+  <a href="/presentation">Presentation</a>
+  <a href="/submission">Submission</a>
+  <a href="/final">Final View</a>
+  <a href="/docs" target="_blank">API Docs</a>
+</nav>
+<header>
+  <span class="pill">v0.8 Microsoft Integration Readiness</span>
+  <h1>Sentinel AI Microsoft Evidence Center</h1>
+  <div class="subtitle">Microsoft Integration Readiness view for judges: Sentinel AI monitors Microsoft 365 and operational signals, explains escalation risk movement, triggers Teams action, requires human approval, and records audit evidence.</div>
+</header>
+<main>
+  <section class="grid">
+    <div class="card"><div class="muted">Final decision</div><div id="decision" class="metric ok">GO</div><div class="muted">Submission confidence</div></div>
+    <div class="card"><div class="muted">Enterprise focus</div><div class="metric">Escalation Risk</div><div class="muted">Customer/SLA prevention workflow</div></div>
+    <div class="card"><div class="muted">Real-time model</div><div class="metric">15 min</div><div class="muted">MVP scan; Graph webhook in production</div></div>
+  </section>
+  <section class="two">
+    <div class="card"><h2>Microsoft alignment proof</h2><div class="callout">Copilot is the platform. Sentinel AI extends Microsoft 365 into proactive escalation intelligence.</div><div id="stack"></div></div>
+    <div class="card"><h2>Live tenant readiness</h2><p class="muted">Safe check only. Values are hidden and no live Microsoft Graph call is made.</p><button onclick="loadTenant()">Check tenant config</button><div id="tenant"></div></div>
+  </section>
+  <section class="two">
+    <div class="card"><h2>One-click demo verification</h2><p class="muted">Reset state, run 15-minute scan, generate alerts, preview remediation, and simulate a production Graph event.</p><button class="good" onclick="fullRun()">Run full demo verification</button><pre id="fullrun">Waiting...</pre></div>
+    <div class="card"><h2>Security & responsible AI</h2><button onclick="loadSecurity()">Show controls</button><div id="security"></div></div>
+  </section>
+  <section class="card"><h2>Judge objection handling</h2><button class="secondary" onclick="loadObjections()">Load Q&A</button><div id="objections"></div></section>
+</main>
+<script>
+async function getJson(url, options){ const r = await fetch(url, options); return await r.json(); }
+function renderTable(rows){ if(!rows || !rows.length) return '<p class="muted">No rows</p>'; return '<table><tr>' + Object.keys(rows[0]).map(k=>`<th>${k}</th>`).join('') + '</tr>' + rows.map(row=>'<tr>'+Object.values(row).map(v=>`<td>${Array.isArray(v)?v.join('<br>'):(typeof v==='object'?JSON.stringify(v):v)}</td>`).join('')+'</tr>').join('') + '</table>'; }
+async function init(){ const go = await getJson('/api/microsoft/final-go-no-go?role=Manager'); document.getElementById('decision').textContent = go.decision || 'GO'; const ev = await getJson('/api/microsoft/evidence?role=Manager'); document.getElementById('stack').innerHTML = renderTable(ev.microsoftStackMap); }
+async function loadTenant(){ const data = await getJson('/api/microsoft/tenant-readiness?role=Manager'); document.getElementById('tenant').innerHTML = `<p class="${data.liveTenantReady?'ok':'warn'}">Required configured: ${data.requiredConfigured}/${data.requiredTotal}</p>` + renderTable(data.configuration); }
+async function fullRun(){ document.getElementById('fullrun').textContent='Running...'; const data = await getJson('/api/demo/full-run?role=Admin', {method:'POST'}); document.getElementById('fullrun').textContent = JSON.stringify(data,null,2); }
+async function loadSecurity(){ const data = await getJson('/api/microsoft/security-governance?role=Manager'); document.getElementById('security').innerHTML = renderTable(data.controls); }
+async function loadObjections(){ const data = await getJson('/api/microsoft/objection-handling?role=Manager'); document.getElementById('objections').innerHTML = renderTable(data.judgeQuestions); }
+init();
+</script>
+</body>
+</html>

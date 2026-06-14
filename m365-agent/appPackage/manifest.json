@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.19",
+  "version": "0.8.0",
+  "id": "00000000-0000-0000-0000-000000000801",
+  "developer": {
+    "name": "Sentinel AI Hackathon Team",
+    "websiteUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms"
+  },
+  "name": {
+    "short": "Sentinel AI",
+    "full": "Sentinel AI - Predictive Escalation Agent"
+  },
+  "description": {
+    "short": "Predict customer escalation risk from Microsoft 365 signals.",
+    "full": "Sentinel AI monitors Microsoft 365 and operational signals, calculates explainable escalation risk, triggers Teams action cards, requires human approval, and records audit evidence."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "1477FF",
+  "bots": [],
+  "composeExtensions": [],
+  "staticTabs": [
+    {
+      "entityId": "sentinel-dashboard",
+      "name": "Sentinel Dashboard",
+      "contentUrl": "https://REPLACE_WITH_AZURE_BACKEND.azurewebsites.net/dashboard",
+      "websiteUrl": "https://REPLACE_WITH_AZURE_BACKEND.azurewebsites.net/dashboard",
+      "scopes": ["personal"]
+    }
+  ],
+  "validDomains": [
+    "REPLACE_WITH_AZURE_BACKEND.azurewebsites.net"
+  ],
+  "webApplicationInfo": {
+    "id": "REPLACE_WITH_ENTRA_APP_CLIENT_ID",
+    "resource": "api://REPLACE_WITH_ENTRA_APP_CLIENT_ID"
+  }
+}

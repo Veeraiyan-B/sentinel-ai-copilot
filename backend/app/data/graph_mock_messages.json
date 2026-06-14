@@ -1,0 +1,41 @@
+[
+  {
+    "id": "AAMkAGI2-mock-0001",
+    "internetMessageId": "<BKG-10291-followup3@oceanedge.example.com>",
+    "subject": "URGENT: Third follow-up - shipment delay unacceptable, escalating",
+    "from": {
+      "emailAddress": {
+        "name": "OceanEdge Logistics",
+        "address": "ops@oceanedge.example.com"
+      }
+    },
+    "bodyPreview": "This is our third follow-up. The delay is unacceptable and we are escalating to your leadership if not resolved today. SLA breach is imminent.",
+    "receivedDateTime": "2026-06-13T04:15:00Z"
+  },
+  {
+    "id": "AAMkAGI2-mock-0002",
+    "internetMessageId": "<PRJ-20444-status@brightwave.example.com>",
+    "subject": "Re: Project status - need an update",
+    "from": {
+      "emailAddress": {
+        "name": "BrightWave Manufacturing",
+        "address": "pmo@brightwave.example.com"
+      }
+    },
+    "bodyPreview": "Following up on the milestone. Can you confirm we are still on track? We have not heard back in a couple of days.",
+    "receivedDateTime": "2026-06-13T05:02:00Z"
+  },
+  {
+    "id": "AAMkAGI2-mock-0003",
+    "internetMessageId": "<BKG-11820-thanks@blueharbor.example.com>",
+    "subject": "Thanks for the quick turnaround",
+    "from": {
+      "emailAddress": {
+        "name": "BlueHarbor Imports",
+        "address": "desk@blueharbor.example.com"
+      }
+    },
+    "bodyPreview": "Appreciate the fast response and the clear update. All good on our side for now.",
+    "receivedDateTime": "2026-06-13T05:30:00Z"
+  }
+]

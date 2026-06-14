@@ -1,0 +1,27 @@
+{
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    { "type": "TextBlock", "size": "Large", "weight": "Bolder", "text": "Sentinel AI - High Escalation Risk Detected" },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Customer", "value": "${customer}" },
+        { "title": "Case ID", "value": "${caseId}" },
+        { "title": "Risk Score", "value": "${riskScore}" },
+        { "title": "Risk Level", "value": "${riskLevel}" },
+        { "title": "Confidence", "value": "${confidence}%" },
+        { "title": "Human Approval", "value": "Required" }
+      ]
+    },
+    { "type": "TextBlock", "weight": "Bolder", "text": "Detected Signals" },
+    { "type": "TextBlock", "wrap": true, "text": "${signals}" },
+    { "type": "TextBlock", "weight": "Bolder", "text": "Recommended Action" },
+    { "type": "TextBlock", "wrap": true, "text": "${recommendation}" }
+  ],
+  "actions": [
+    { "type": "Action.Submit", "title": "Approve Draft Response", "data": { "action": "approve_response", "caseId": "${caseId}" } },
+    { "type": "Action.Submit", "title": "Assign Owner", "data": { "action": "assign_owner", "caseId": "${caseId}" } },
+    { "type": "Action.Submit", "title": "View Details", "data": { "action": "view_details", "caseId": "${caseId}" } }
+  ]
+}

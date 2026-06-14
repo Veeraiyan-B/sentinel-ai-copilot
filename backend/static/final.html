@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentinel AI | Final Submission Command Center</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232f81f7'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='16' font-weight='900' fill='white' font-family='Arial'>S</text></svg>">
+  <style>
+    :root {
+      --bg: #08111f;
+      --panel: #0f1b2d;
+      --panel2: #13243b;
+      --text: #eef6ff;
+      --muted: #9db3cc;
+      --accent: #5cc8ff;
+      --good: #61d394;
+      --warn: #ffd166;
+      --bad: #ff6b6b;
+      --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, Segoe UI, Arial, sans-serif; background: radial-gradient(circle at top left, #12345a 0%, var(--bg) 42%, #050914 100%); color: var(--text); }
+    header { padding: 40px 48px 24px; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .14em; font-weight: 700; font-size: 12px; }
+    h1 { font-size: 42px; line-height: 1.05; margin: 12px 0; max-width: 980px; }
+    .subtitle { color: var(--muted); font-size: 18px; max-width: 1040px; line-height: 1.55; }
+    nav { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    a.button, button { background: linear-gradient(135deg, #1477ff, #17b7ff); color: white; text-decoration: none; padding: 11px 16px; border-radius: 12px; border: 0; font-weight: 700; cursor: pointer; box-shadow: 0 10px 30px rgba(20,119,255,.24); }
+    a.secondary { background: rgba(255,255,255,.08); box-shadow: none; border: 1px solid var(--line); }
+    main { padding: 32px 48px 60px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.035)); border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: 0 20px 70px rgba(0,0,0,.22); }
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+    h2 { margin: 0 0 12px; font-size: 22px; }
+    h3 { margin: 18px 0 8px; font-size: 16px; color: #d7ebff; }
+    p, li { color: var(--muted); line-height: 1.55; }
+    .metric { font-size: 36px; font-weight: 800; margin: 8px 0 0; }
+    .label { color: var(--muted); font-size: 13px; }
+    .pill { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:999px; padding:6px 10px; color: var(--muted); font-size: 13px; margin: 4px 6px 4px 0; }
+    .dot { width:8px; height:8px; border-radius:50%; background: var(--good); }
+    .warn .dot { background: var(--warn); }
+    .bad .dot { background: var(--bad); }
+    pre { white-space: pre-wrap; overflow:auto; max-height: 360px; background: #06101f; color: #cce7ff; border: 1px solid var(--line); padding: 14px; border-radius: 14px; font-size: 12px; }
+    .timeline { border-left: 2px solid rgba(92,200,255,.5); margin-left: 8px; padding-left: 18px; }
+    .timeline div { margin: 12px 0; color: var(--muted); }
+    .check { color: var(--good); font-weight: 800; }
+    .risk { font-size: 44px; font-weight: 900; }
+    .risk span { color: var(--warn); }
+    table { width:100%; border-collapse: collapse; }
+    td, th { padding: 10px; border-bottom: 1px solid var(--line); color: var(--muted); text-align: left; vertical-align: top; }
+    th { color: #dcecff; font-size: 13px; }
+    @media (max-width: 900px) { .span-8,.span-6,.span-4,.span-3 { grid-column: span 12; } header, main { padding-left: 22px; padding-right: 22px; } h1 { font-size: 32px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Enterprise Escalation Intelligence · Microsoft 365</div>
+    <h1>Sentinel AI — Escalation Command Center</h1>
+    <p class="subtitle">A Microsoft 365 enterprise agent that monitors scattered communication and operational signals, predicts escalation risk, explains what changed, triggers governed Teams action, and keeps humans in control.</p>
+    <nav>
+      <a class="button" href="/dashboard">Open Product Dashboard</a>
+      <a class="button secondary" href="/judge">Judge Mode</a>
+      <a class="button secondary" href="/presentation">Presentation</a>
+      <a class="button secondary" href="/docs">API Docs</a>
+    </nav>
+  </header>
+  <main>
+    <section class="grid">
+      <div class="card span-3"><div class="label">Go / No-Go</div><div id="go" class="metric">—</div></div>
+      <div class="card span-3"><div class="label">Submission Readiness</div><div id="score" class="metric">—</div></div>
+      <div class="card span-3"><div class="label">Expected Alerts</div><div id="alerts" class="metric">—</div></div>
+      <div class="card span-3"><div class="label">Primary Risk Case</div><div id="case" class="metric">—</div></div>
+
+      <div class="card span-12">
+        <h2>Why Sentinel AI solves a real enterprise challenge</h2>
+        <p>Escalations rarely appear suddenly. Warning signs scatter across Outlook follow-ups, Teams discussions, ticket age, ERP delays, SLA timers, and ownership gaps — days before a customer escalates. Sentinel AI connects all these signals and tells the manager <strong>what changed, what is at risk, who must act, and by when</strong> — before the escalation happens.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+          <div class="pill"><span class="dot"></span>Proactive monitoring</div>
+          <div class="pill"><span class="dot"></span>Explainable risk score</div>
+          <div class="pill"><span class="dot"></span>Human-approved actions</div>
+          <div class="pill"><span class="dot"></span>Full audit trail</div>
+          <div class="pill"><span class="dot"></span>Microsoft Teams integration</div>
+          <div class="pill"><span class="dot"></span>Works offline with demo data</div>
+        </div>
+      </div>
+
+      <div class="card span-6">
+        <h2>Demo Evidence</h2>
+        <div class="risk"><span id="riskScore">—</span> <small id="riskLevel"></small></div>
+        <p id="riskContext"></p>
+        <table id="impact"></table>
+      </div>
+      <div class="card span-6">
+        <h2>What Changed + Timeline</h2>
+        <div id="changed"></div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+
+      <div class="card span-6">
+        <h2>Microsoft Live Integration Plan</h2>
+        <div id="plan"></div>
+      </div>
+      <div class="card span-6">
+        <h2>Trust Center</h2>
+        <div id="trust"></div>
+      </div>
+
+    </section>
+  </main>
+  <script>
+    async function get(url){ const r = await fetch(url); if(!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
+    function li(items){ return items.map(x => `<li>${x}</li>`).join(''); }
+    async function load(){
+      const [score, evidence, plan, trust] = await Promise.all([
+        get('/api/final/scorecard?role=Manager'),
+        get('/api/final/demo-evidence?role=Manager'),
+        get('/api/final/live-integration-plan?role=Manager'),
+        get('/api/final/trust-center?role=Manager')
+      ]);
+      document.getElementById('go').textContent = score.goNoGo;
+      document.getElementById('score').textContent = score.overallReadiness + '/10';
+      document.getElementById('alerts').textContent = evidence.expectedMonitoringResult.alertsGenerated;
+      document.getElementById('case').textContent = evidence.primaryCase.caseId;
+      document.getElementById('riskScore').textContent = evidence.primaryCase.currentRiskScore;
+      document.getElementById('riskLevel').textContent = evidence.primaryCase.riskLevel;
+      document.getElementById('riskContext').textContent = `${evidence.primaryCase.customer} moved from ${evidence.primaryCase.previousRiskScore} to ${evidence.primaryCase.currentRiskScore}; delta ${evidence.primaryCase.riskDelta}; confidence ${evidence.primaryCase.confidence}%.`;
+      const impact = evidence.primaryCase.businessImpact || {};
+      document.getElementById('impact').innerHTML = Object.entries(impact).map(([k,v]) => `<tr><th>${k}</th><td>${Array.isArray(v) ? v.join(', ') : v}</td></tr>`).join('');
+      document.getElementById('changed').innerHTML = '<ul>' + li(evidence.primaryCase.whatChanged || []) + '</ul>';
+      document.getElementById('timeline').innerHTML = (evidence.primaryCase.timeline || []).map(e => `<div><strong>${e.time}</strong><br>${e.event}</div>`).join('');
+      document.getElementById('plan').innerHTML = plan.phases.map(p => `<p><span class="check">✓</span> <strong>${p.phase}</strong> — ${p.status}<br><span class="label">${p.verification}</span></p>`).join('');
+      document.getElementById('trust').innerHTML = trust.securityControls.map(c => `<p><strong>${c.control}</strong><br><span class="label">MVP: ${c.mvp}<br>Production: ${c.production}</span></p>`).join('');
+    }
+    load().catch(err => console.error(err));
+  </script>
+</body>
+</html>

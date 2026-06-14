@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentinel AI - Judge Ready Mode</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232f81f7'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='16' font-weight='900' fill='white' font-family='Arial'>S</text></svg>">
+  <style>
+    :root{--bg:#06101f;--panel:#0e1d33;--panel2:#142642;--line:#28415f;--text:#eff6ff;--muted:#9fb4cc;--blue:#58a6ff;--green:#36d399;--yellow:#facc15;--red:#fb7185;--violet:#a78bfa;font-family:Inter,Segoe UI,Arial,sans-serif}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(circle at 15% 10%,rgba(88,166,255,.26),transparent 34%),radial-gradient(circle at 88% 0%,rgba(167,139,250,.22),transparent 28%),linear-gradient(135deg,#06101f,#0a1628 65%,#071527)}
+    .wrap{max-width:1360px;margin:0 auto;padding:28px}.top{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:20px}.brand{display:flex;gap:14px;align-items:center}.logo{width:58px;height:58px;border-radius:19px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#081426;font-weight:900;display:grid;place-items:center}.small{color:var(--muted);font-size:13px;line-height:1.5}h1{margin:0;font-size:30px;letter-spacing:-.04em}.pill{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;padding:9px 12px;color:#cfe3ff;font-size:13px}.hero{border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border-radius:28px;padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.28);margin-bottom:18px}.hero h2{font-size:44px;line-height:1.05;margin:8px 0 10px;letter-spacing:-.06em;max-width:1050px}.hero p{color:var(--muted);font-size:16px;line-height:1.55;max-width:1000px}.grid{display:grid;gap:16px}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.card{background:rgba(255,255,255,.075);border:1px solid var(--line);border-radius:22px;padding:18px}.card h3{margin:0 0 10px;font-size:18px}.metric{font-size:34px;font-weight:900;letter-spacing:-.04em}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button,a.btn{color:var(--text);border:1px solid var(--line);background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}button.primary{background:linear-gradient(135deg,#2f81f7,#8b5cf6);border:0}.good{color:#baf7d8}.warn{color:#fde68a}.bad{color:#fecdd3}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.output{white-space:pre-wrap;overflow:auto;max-height:500px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:18px;padding:14px;color:#dbeafe;font-size:12px}.steps{display:grid;gap:10px;counter-reset:step}.step{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line)}.step:before{counter-increment:step;content:counter(step);min-width:30px;height:30px;border-radius:10px;background:rgba(88,166,255,.2);display:grid;place-items:center;font-weight:900;color:#bfdbfe}.check{display:grid;gap:9px}.check div{padding:10px 12px;border:1px solid var(--line);background:rgba(255,255,255,.055);border-radius:14px}.badge{display:inline-flex;border-radius:999px;padding:4px 8px;background:rgba(54,211,153,.15);color:#bbf7d0;font-size:11px;font-weight:900;margin-right:8px}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.flow div{padding:13px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:13px;line-height:1.4}.footer{text-align:center;color:var(--muted);font-size:12px;margin:26px 0 4px}@media(max-width:900px){.two,.three,.flow{grid-template-columns:1fr}.hero h2{font-size:34px}.top{align-items:flex-start;flex-direction:column}}
+    .sitenav{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0 4px;border-bottom:1px solid var(--line);margin-bottom:18px}.sitenav a{color:var(--muted);font-size:13px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:10px;border:1px solid transparent;transition:background .15s,color .15s}.sitenav a:hover,.sitenav a.active{background:rgba(88,166,255,.12);color:var(--blue);border-color:rgba(88,166,255,.28)}button:disabled{opacity:.55;cursor:not-allowed}
+    </style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="sitenav">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/judge" class="active">Judge Mode</a>
+    <a href="/microsoft">Microsoft Evidence</a>
+    <a href="/presentation">Presentation</a>
+    <a href="/submission">Submission</a>
+    <a href="/final">Final View</a>
+    <a href="/docs" target="_blank">API Docs</a>
+  </nav>
+  <header class="top">
+    <div class="brand"><div class="logo">SAI</div><div><h1>Sentinel AI Judge Ready Mode</h1><div class="small">Microsoft 365 Enterprise Agent | Predictive Escalation Intelligence | v0.8</div></div></div>
+    <div><span class="pill">MVP: 15-minute scan</span> <span class="pill">Production: Graph webhook + delta fallback</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="small">Final demo angle</div>
+    <h2>Do not just detect risk. Prove the enterprise loop: detect, explain, act, reduce risk, audit.</h2>
+    <p>Use this page to show the complete Microsoft-aligned story in one flow. Sentinel AI finds the case becoming dangerous, explains what changed, shows business impact, generates Teams action, keeps human approval, then previews expected risk reduction after approved action.</p>
+    <div class="controls">
+      <button class="primary" onclick="runFullDemo()">Run full judge demo</button>
+      <button onclick="loadReadiness()">1. Readiness</button>
+      <button onclick="resetState()">2. Reset</button>
+      <button onclick="monitor()">3. 15-min scan</button>
+      <button onclick="remediate()">4. Remediation preview</button>
+      <button onclick="realtime()">5. Graph event simulation</button>
+      <button onclick="loadScorecard()">6. Final scorecard</button>
+      <button onclick="loadTrust()">7. Trust controls</button>
+      <button onclick="loadLivePlan()">8. Live M365 plan</button>
+      <a class="btn" href="/dashboard">Open dashboard</a>
+      <a class="btn" href="/presentation">Open presentation</a>
+    </div>
+  </section>
+
+  <section class="grid three">
+    <div class="card"><h3>Problem solved</h3><p class="small">Managers miss early warning signs because signals are scattered across Outlook, Teams, ERP, tickets, SLA systems, and ownership gaps.</p></div>
+    <div class="card"><h3>Business value</h3><p class="small">Sentinel AI highlights the cases likely to become escalations, then recommends who acts and by when.</p></div>
+    <div class="card"><h3>Microsoft fit</h3><p class="small">Built for Microsoft 365 agent surfaces, Graph-based signals, Teams Adaptive Cards, Entra ID-ready RBAC, and Azure deployment.</p></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h3>Production real-time architecture</h3>
+    <div class="flow">
+      <div><strong>Outlook / Teams event</strong><br><span class="small">Customer follow-up or escalation signal appears.</span></div>
+      <div><strong>Graph webhook</strong><br><span class="small">Production event-driven trigger.</span></div>
+      <div><strong>Risk recalculation</strong><br><span class="small">Case context, score, confidence, and change reason.</span></div>
+      <div><strong>Teams action</strong><br><span class="small">Alert with owner, due time, and approval.</span></div>
+      <div><strong>Delta fallback</strong><br><span class="small">15-minute sync recovers missed events.</span></div>
+    </div>
+  </section>
+
+  <section class="grid two" style="margin-top:16px">
+    <div class="card"><h3>Demo script</h3><div class="steps">
+      <div class="step"><div><strong>Readiness</strong><br><span class="small">Show Microsoft challenge fit and why this is not a simple chatbot.</span></div></div>
+      <div class="step"><div><strong>Monitor</strong><br><span class="small">Run the 15-minute monitoring cycle and show high-risk alerts.</span></div></div>
+      <div class="step"><div><strong>Explain</strong><br><span class="small">Show what changed, score movement, business impact, owner, and due time.</span></div></div>
+      <div class="step"><div><strong>Act</strong><br><span class="small">Show Teams action and human approval.</span></div></div>
+      <div class="step"><div><strong>Prove value</strong><br><span class="small">Run remediation preview to show expected risk reduction.</span></div></div>
+    </div></div>
+    <div class="card"><h3>Live output</h3><div id="output" class="output">Click "Run full judge demo".</div></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h3>Readiness checklist</h3>
+    <div id="checklist" class="check"><div><span class="badge">READY</span>Click readiness to load the Microsoft alignment checklist.</div></div>
+  </section>
+  <div class="footer">Sentinel AI - from Microsoft 365 signals to enterprise foresight.</div>
+</div>
+<script>
+const out=document.getElementById('output');const checklist=document.getElementById('checklist');
+async function api(path,opts={}){const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opts});const t=await r.text();let d={};try{d=t?JSON.parse(t):{}}catch{d={raw:t}}if(!r.ok)throw new Error(d.detail||`HTTP ${r.status}`);return d}
+function show(title,data){out.textContent=`${title}\n`+JSON.stringify(data,null,2)}
+async function loadReadiness(){const d=await api('/api/submission/readiness?role=Manager');checklist.innerHTML=d.checklist.map(x=>`<div><span class="badge">${x.status}</span><strong>${x.area}</strong><br><span class="small">${x.evidence}</span></div>`).join('');show('READINESS',d);return d}
+async function resetState(){const d=await api('/api/demo/reset-state?role=Admin',{method:'POST'});show('RESET STATE',d);return d}
+async function monitor(){const d=await api('/api/run-monitoring-cycle?role=Manager',{method:'POST'});show('15-MINUTE MONITORING CYCLE',{casesAnalyzed:d.casesAnalyzed,alertsGenerated:d.alertsGenerated,riskMovements:d.riskMovements,alerts:d.alerts.map(a=>({caseId:a.caseId,customer:a.customer,previous:a.previousRiskScore,current:a.newRiskScore,delta:a.riskDelta,whatChanged:a.whatChanged,businessImpact:a.businessImpact,ownerRecommendation:a.ownerRecommendation}))});return d}
+async function remediate(){const d=await api('/api/remediation/preview?role=Manager',{method:'POST',body:JSON.stringify({caseId:'BKG-10291',profile:'manager_recovery'})});show('REMEDIATION PREVIEW',{caseId:d.caseId,beforeScore:d.before.riskScore,beforeLevel:d.before.riskLevel,afterScore:d.after.riskScore,afterLevel:d.after.riskLevel,riskReducedBy:d.riskReducedBy,businessOutcome:d.businessOutcome,recommendedHumanActions:d.recommendedHumanActions});return d}
+async function realtime(){const d=await api('/api/realtime/simulate-event?role=Manager',{method:'POST',body:JSON.stringify({caseId:'PRJ-20444',eventType:'customer_followup'})});show('REALTIME GRAPH EVENT SIMULATION',{mode:d.mode,eventType:d.eventType,caseId:d.caseId,beforeScore:d.before.riskScore,afterScore:d.after.riskScore,riskDelta:d.riskDelta,wouldTriggerTeamsAlert:d.wouldTriggerTeamsAlert,graphFlow:d.graphFlow});return d}
+async function loadScorecard(){const d=await api('/api/submission/final-scorecard?role=Manager');show('FINAL SCORECARD',d);return d}
+async function loadTrust(){const d=await api('/api/security/trust-controls?role=Manager');show('ENTERPRISE TRUST CONTROLS',d);return d}
+async function loadLivePlan(){const d=await api('/api/microsoft/live-integration-plan?role=Manager');show('MICROSOFT LIVE INTEGRATION PLAN',d);return d}
+async function runFullDemo(){try{await loadReadiness();await resetState();await monitor();await remediate();await realtime();await loadScorecard();}catch(e){out.textContent=e.message}}
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "High Escalation Risk Detected",
+      "weight": "Bolder",
+      "size": "Large"
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Customer", "value": "OceanEdge Logistics" },
+        { "title": "Case", "value": "BKG-10291" },
+        { "title": "Risk", "value": "87 High" },
+        { "title": "Confidence", "value": "89%" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Reason: repeated customer follow-up, negative sentiment, delay, no owner, and SLA breach window is near.",
+      "wrap": true
+    }
+  ],
+  "actions": [
+    { "type": "Action.Submit", "title": "Approve Draft Response", "data": { "action": "approve", "caseId": "BKG-10291" } },
+    { "type": "Action.Submit", "title": "Assign Owner", "data": { "action": "assignOwner", "caseId": "BKG-10291" } },
+    { "type": "Action.OpenUrl", "title": "View Dashboard", "url": "https://YOUR-FRONTEND.azurestaticapps.net" }
+  ]
+}

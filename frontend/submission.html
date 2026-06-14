@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentinel AI - Microsoft Submission Readiness</title>
+  <style>
+    :root{--bg:#07111f;--panel:rgba(255,255,255,.08);--line:rgba(255,255,255,.16);--text:#edf5ff;--muted:#9eb1c7;--blue:#58a6ff;--good:#29d391;--warn:#ffbf47;--bad:#ff647c;--violet:#b08cff;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,rgba(88,166,255,.26),transparent 32%),radial-gradient(circle at 80% 20%,rgba(176,140,255,.18),transparent 30%),linear-gradient(135deg,#07111f,#0b1729);color:var(--text);min-height:100vh}.shell{max-width:1380px;margin:0 auto;padding:28px}header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:14px}.logo{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;color:#06101d;font-weight:900}h1{margin:0;font-size:28px;letter-spacing:-.04em}.subtitle{color:var(--muted);font-size:14px;margin-top:4px}.pill{border:1px solid var(--line);border-radius:999px;padding:9px 12px;background:rgba(255,255,255,.06);color:var(--muted);font-size:13px}.hero{border:1px solid var(--line);border-radius:30px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.05));padding:30px;margin-bottom:18px;box-shadow:0 18px 60px rgba(0,0,0,.28)}.hero h2{font-size:44px;line-height:1.04;margin:10px 0 12px;letter-spacing:-.055em}.hero p{max-width:900px;color:var(--muted);line-height:1.62;font-size:16px}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button,a.button{border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);border-radius:14px;padding:12px 14px;cursor:pointer;text-decoration:none;font-weight:800}button.primary,a.primary{background:linear-gradient(135deg,#2f81f7,#8e6cff);border:0}.grid{display:grid;gap:16px}.grid.kpi{grid-template-columns:1fr 1fr 1fr 1fr;margin-bottom:16px}.grid.two{grid-template-columns:1.05fr .95fr}.grid.three{grid-template-columns:repeat(3,1fr)}.card{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.18)}.metric{font-size:42px;font-weight:900;letter-spacing:-.06em}.label{color:var(--muted);font-size:13px}.status{display:inline-flex;border-radius:999px;padding:6px 10px;font-weight:900;font-size:12px}.ready{background:rgba(41,211,145,.15);color:#b8ffd9}.partial{background:rgba(255,191,71,.18);color:#ffe3a1}.gap{background:rgba(255,100,124,.16);color:#ffc1ca}.item{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.055);border-radius:18px;padding:14px;margin-bottom:12px}.item-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}.item h3{margin:0;font-size:16px}.scorebar{height:10px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:10px}.scorebar span{display:block;height:100%;background:linear-gradient(90deg,var(--good),var(--warn),var(--bad));border-radius:999px}.list{margin:8px 0 0;padding-left:18px;color:#dbeafe;line-height:1.5}.muted{color:var(--muted)}.quote{border-left:3px solid var(--blue);padding-left:14px;color:#dbeafe;line-height:1.6}.beat{display:grid;grid-template-columns:92px 1fr;gap:12px;border-bottom:1px solid rgba(255,255,255,.09);padding:11px 0}.time{color:#b9d7ff;font-weight:900}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.footer{color:var(--muted);text-align:center;font-size:12px;padding:24px}@media(max-width:980px){.grid.kpi,.grid.two,.grid.three{grid-template-columns:1fr}.hero h2{font-size:32px}header{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand"><div class="logo">SAI</div><div><h1>Sentinel AI Submission Readiness</h1><div class="subtitle">Microsoft Enterprise Agents | Final evidence pack | v0.7</div></div></div>
+    <div><span id="health" class="pill">Checking backend...</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="label">Final positioning</div>
+    <h2>Not another chatbot. A governed Microsoft 365 escalation-prevention agent.</h2>
+    <p>Use this page during final preparation. It shows whether the project is ready for submission, which challenge requirements are covered, what still needs live tenant setup, and the exact demo story to present.</p>
+    <div class="controls">
+      <button class="primary" onclick="loadAll()">Refresh readiness</button>
+      <a class="button" href="/dashboard">Open dashboard</a>
+      <a class="button" href="/presentation">Open presentation</a>
+      <a class="button" href="/docs">Open API docs</a>
+    </div>
+  </section>
+
+  <section class="grid kpi">
+    <div class="card"><div class="label">Readiness score</div><div id="score" class="metric">-</div><div id="go" class="muted">-</div></div>
+    <div class="card"><div class="label">Go / no-go</div><div id="goNoGo" class="metric">-</div><div class="muted">Submission decision</div></div>
+    <div class="card"><div class="label">Primary demo proof</div><div class="metric">2</div><div class="muted">High/Critical alerts after 15-min cycle</div></div>
+    <div class="card"><div class="label">Main case</div><div class="metric">87</div><div class="muted">BKG-10291 High risk, +29 delta</div></div>
+  </section>
+
+  <section class="grid two">
+    <div class="card"><h2>Challenge readiness by area</h2><div id="items"></div></div>
+    <div class="grid">
+      <div class="card"><h2>What to say</h2><div id="say"></div></div>
+      <div class="card"><h2>What not to say</h2><div id="dont"></div></div>
+      <div class="card"><h2>Critical next actions</h2><div id="actions"></div></div>
+    </div>
+  </section>
+
+  <section class="grid two" style="margin-top:16px">
+    <div class="card"><h2>Microsoft challenge mapping</h2><div id="mapping"></div></div>
+    <div class="card"><h2>3-minute demo script</h2><div class="quote" id="opening"></div><div id="beats"></div><h3>Main case script</h3><div class="quote" id="mainCase"></div></div>
+  </section>
+  <div class="footer">Sentinel AI v0.7 Microsoft Submission Edition</div>
+</div>
+<script>
+async function getJson(url){const r=await fetch(url);const t=await r.text();let d={};try{d=t?JSON.parse(t):{}}catch{d={raw:t}}if(!r.ok)throw new Error(d.detail||`HTTP ${r.status}`);return d}
+function cls(status){return status.includes('ready')?'ready':status.includes('implementation')||status.includes('strong')?'partial':'gap'}
+function list(items){return `<ul class="list">${(items||[]).map(x=>`<li>${x}</li>`).join('')}</ul>`}
+async function loadAll(){
+  const [readiness, align, script] = await Promise.all([
+    getJson('/api/submission/readiness?role=Manager'),
+    getJson('/api/microsoft/challenge-alignment?role=Manager'),
+    getJson('/api/demo/final-script?role=Manager')
+  ]);
+  document.getElementById('score').textContent = readiness.readinessScore + '%';
+  document.getElementById('go').textContent = readiness.summary;
+  document.getElementById('goNoGo').textContent = readiness.goNoGo;
+  document.getElementById('items').innerHTML = readiness.items.map(item => `<div class="item"><div class="item-head"><h3>${item.area}</h3><span class="status ${cls(item.status)}">${item.status} · ${item.score}/10</span></div><div class="scorebar"><span style="width:${item.score*10}%"></span></div><h4>Evidence</h4>${list(item.evidence)}<h4>Gap</h4><div class="muted">${item.gap}</div><h4>Next action</h4><div>${item.next_action}</div></div>`).join('');
+  document.getElementById('actions').innerHTML = list(readiness.criticalNextActions);
+  document.getElementById('say').innerHTML = `<p class="muted">${align.positioning}</p>` + list(align.sayInstead);
+  document.getElementById('dont').innerHTML = list(align.doNotSay);
+  document.getElementById('mapping').innerHTML = align.challengeMapping.map(row=>`<div class="item"><div class="item-head"><h3>${row.challengeNeed}</h3><span class="status ready">mapped</span></div><p>${row.sentinelResponse}</p><div class="muted"><strong>Evidence:</strong> ${row.demoEvidence}</div></div>`).join('');
+  document.getElementById('opening').textContent = script.opening;
+  document.getElementById('beats').innerHTML = script.beats.map(b=>`<div class="beat"><div class="time">${b.time}</div><div><strong>${b.screen}</strong><br><span class="muted">${b.message}</span></div></div>`).join('');
+  document.getElementById('mainCase').textContent = script.mainCaseScript;
+}
+async function health(){try{const d=await getJson('/health');document.getElementById('health').textContent=`${d.status} · ${d.version}`;}catch(e){document.getElementById('health').textContent='Backend unavailable'}}
+health();loadAll().catch(e=>{document.getElementById('items').textContent=e.message});
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.7/schema.json",
+  "version": "v1.7",
+  "name": "Sentinel AI",
+  "description": "Predictive escalation agent for Microsoft 365 enterprise operations.",
+  "instructions": "$[file('instructions.txt')]",
+  "conversation_starters": [
+    {
+      "title": "Show high-risk cases",
+      "text": "Show the current high-risk customer escalation cases."
+    },
+    {
+      "title": "Run monitoring",
+      "text": "Run Sentinel AI monitoring and explain what changed."
+    },
+    {
+      "title": "Explain a case",
+      "text": "Explain case BKG-10291 with business impact and next action."
+    },
+    {
+      "title": "Approve action",
+      "text": "Record manager approval for the recommended action for BKG-10291."
+    }
+  ],
+  "actions": [
+    {
+      "id": "sentinel-ai-plugin",
+      "file": "../plugin/ai-plugin.json"
+    }
+  ]
+}

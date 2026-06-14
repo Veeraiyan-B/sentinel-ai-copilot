@@ -1,0 +1,16 @@
+services:
+  sentinel-backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=local
+      - SENTINEL_MODE=mock
+  sentinel-frontend:
+    image: nginx:alpine
+    ports:
+      - "5173:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - sentinel-backend

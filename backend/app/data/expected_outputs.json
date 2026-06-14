@@ -1,0 +1,962 @@
+[
+  {
+    "inputCaseId": "BKG-10291",
+    "analysis": {
+      "caseId": "BKG-10291",
+      "customer": "OceanEdge Logistics",
+      "riskScore": 87,
+      "riskLevel": "High",
+      "confidence": 89,
+      "dataCompleteness": 100,
+      "scoreBreakdown": [
+        {
+          "signal": "Repeated customer follow-up",
+          "weight": 15,
+          "source": "Outlook",
+          "evidence": "3 customer emails/follow-ups detected"
+        },
+        {
+          "signal": "Negative customer sentiment",
+          "weight": 17,
+          "source": "Outlook/Teams",
+          "evidence": "Customer tone is negative"
+        },
+        {
+          "signal": "Operational delay above threshold",
+          "weight": 17,
+          "source": "ERP",
+          "evidence": "Delay is 4 days"
+        },
+        {
+          "signal": "No customer response within 24 hours",
+          "weight": 13,
+          "source": "Outlook/Ticketing",
+          "evidence": "Last response was 32 hours ago"
+        },
+        {
+          "signal": "Ticket open longer than 48 hours",
+          "weight": 12,
+          "source": "Ticketing",
+          "evidence": "Ticket age is 56 hours"
+        },
+        {
+          "signal": "SLA breach window is near",
+          "weight": 8,
+          "source": "SLA System",
+          "evidence": "SLA breach expected in 8 hours"
+        },
+        {
+          "signal": "No owner assigned",
+          "weight": 5,
+          "source": "Ticketing/ERP",
+          "evidence": "No accountable owner assigned to the case"
+        }
+      ],
+      "signals": [
+        "Repeated customer follow-up",
+        "Negative customer sentiment",
+        "Operational delay above threshold",
+        "No customer response within 24 hours",
+        "Ticket open longer than 48 hours",
+        "SLA breach window is near",
+        "No owner assigned"
+      ],
+      "recommendation": "Assign Operations Manager as accountable owner within 2 hour(s), send a reviewed customer update within 2 hour(s), and monitor the case until risk falls below Medium.",
+      "humanApprovalRequired": true,
+      "alertRequired": true,
+      "alertReason": "Risk moved from 58 to 87 and is now High.",
+      "riskMovement": {
+        "previousScore": 58,
+        "currentScore": 87,
+        "delta": 29,
+        "previousLevel": "Medium",
+        "currentLevel": "High",
+        "crossedAlertThreshold": true,
+        "whatChanged": [
+          "Risk increased by 29 points since the last scan",
+          "Third customer follow-up received in Outlook",
+          "SLA window reduced to 8 hours",
+          "Ticket remained without accountable owner",
+          "Ticket age crossed 48-hour threshold",
+          "Ownership gap still exists; no accountable owner is assigned"
+        ]
+      },
+      "businessImpactSummary": {
+        "customerTier": "Gold",
+        "revenueAtRisk": 850000,
+        "slaBreachRisk": "High",
+        "impactStatement": "Potential customer escalation and SLA breach for Gold customer and approximately INR 850,000 revenue at risk.",
+        "ignoredOutcome": "If ignored, the case may become an executive/customer escalation before the next business review."
+      },
+      "ownerRecommendation": {
+        "ownerRole": "Operations Manager",
+        "actionDue": "Within 2 hour(s)",
+        "customerUpdateDue": "Within 2 hour(s)",
+        "escalationPath": "Operations Manager -> VP Customer Operations"
+      },
+      "timeline": [
+        {
+          "time": "Day 1 09:10",
+          "event": "Shipment delay first recorded for BKG-10291.",
+          "source": "ERP"
+        },
+        {
+          "time": "Day 1 16:20",
+          "event": "Support ticket opened but owner remained unassigned.",
+          "source": "Ticketing"
+        },
+        {
+          "time": "Day 2 11:05",
+          "event": "Customer sent second follow-up requesting ETA.",
+          "source": "Outlook"
+        },
+        {
+          "time": "Today 10:15",
+          "event": "Third follow-up arrived; Sentinel AI moved case from Medium to High risk.",
+          "source": "Outlook"
+        }
+      ],
+      "metadata": {
+        "scoringVersion": "business-value-rule-engine-v2",
+        "previousRiskScore": 58,
+        "latestEvent": "Customer sent third follow-up asking for immediate update on delayed shipment.",
+        "businessImpact": "Potential customer escalation and SLA breach",
+        "sourceSystems": [
+          "Outlook",
+          "ERP",
+          "Ticketing"
+        ]
+      }
+    },
+    "explanation": "OceanEdge Logistics has high escalation risk because Sentinel AI detected Repeated customer follow-up, Negative customer sentiment, Operational delay above threshold. Risk moved from 58 to 87 (+29). Key change: Risk increased by 29 points since the last scan. Business impact: Potential customer escalation and SLA breach for Gold customer and approximately INR 850,000 revenue at risk. Recommended action: Assign Operations Manager as accountable owner within 2 hour(s), send a reviewed customer update within 2 hour(s), and monitor the case until risk falls below Medium.",
+    "action": {
+      "actionType": "TEAMS_ALERT_CARD",
+      "summary": {
+        "caseId": "BKG-10291",
+        "customer": "OceanEdge Logistics",
+        "riskScore": 87,
+        "riskLevel": "High",
+        "confidence": 89,
+        "riskDelta": 29,
+        "whatChanged": [
+          "Risk increased by 29 points since the last scan",
+          "Third customer follow-up received in Outlook",
+          "SLA window reduced to 8 hours",
+          "Ticket remained without accountable owner",
+          "Ticket age crossed 48-hour threshold",
+          "Ownership gap still exists; no accountable owner is assigned"
+        ],
+        "businessImpact": {
+          "customerTier": "Gold",
+          "revenueAtRisk": 850000,
+          "slaBreachRisk": "High",
+          "impactStatement": "Potential customer escalation and SLA breach for Gold customer and approximately INR 850,000 revenue at risk.",
+          "ignoredOutcome": "If ignored, the case may become an executive/customer escalation before the next business review."
+        },
+        "ownerRecommendation": {
+          "ownerRole": "Operations Manager",
+          "actionDue": "Within 2 hour(s)",
+          "customerUpdateDue": "Within 2 hour(s)",
+          "escalationPath": "Operations Manager -> VP Customer Operations"
+        },
+        "recommendation": "Assign Operations Manager as accountable owner within 2 hour(s), send a reviewed customer update within 2 hour(s), and monitor the case until risk falls below Medium."
+      },
+      "payload": {
+        "type": "AdaptiveCard",
+        "version": "1.5",
+        "body": [
+          {
+            "type": "TextBlock",
+            "size": "Large",
+            "weight": "Bolder",
+            "text": "Sentinel AI - High Escalation Risk Detected"
+          },
+          {
+            "type": "FactSet",
+            "facts": [
+              {
+                "title": "Customer",
+                "value": "OceanEdge Logistics"
+              },
+              {
+                "title": "Case ID",
+                "value": "BKG-10291"
+              },
+              {
+                "title": "Risk Score",
+                "value": "87"
+              },
+              {
+                "title": "Risk Movement",
+                "value": "58 -> 87 (+29)"
+              },
+              {
+                "title": "Risk Level",
+                "value": "High"
+              },
+              {
+                "title": "Confidence",
+                "value": "89%"
+              },
+              {
+                "title": "Customer Tier",
+                "value": "Gold"
+              },
+              {
+                "title": "Revenue at Risk",
+                "value": "INR 850,000"
+              },
+              {
+                "title": "Recommended Owner",
+                "value": "Operations Manager"
+              },
+              {
+                "title": "Action Due",
+                "value": "Within 2 hour(s)"
+              },
+              {
+                "title": "Customer Update Due",
+                "value": "Within 2 hour(s)"
+              },
+              {
+                "title": "Human Approval",
+                "value": "Required"
+              }
+            ]
+          },
+          {
+            "type": "TextBlock",
+            "weight": "Bolder",
+            "text": "What Changed Since Last Scan"
+          },
+          {
+            "type": "TextBlock",
+            "wrap": true,
+            "text": "- Risk increased by 29 points since the last scan\n- Third customer follow-up received in Outlook\n- SLA window reduced to 8 hours\n- Ticket remained without accountable owner\n- Ticket age crossed 48-hour threshold\n- Ownership gap still exists; no accountable owner is assigned"
+          },
+          {
+            "type": "TextBlock",
+            "weight": "Bolder",
+            "text": "Detected Signals"
+          },
+          {
+            "type": "TextBlock",
+            "wrap": true,
+            "text": "- Repeated customer follow-up\n- Negative customer sentiment\n- Operational delay above threshold\n- No customer response within 24 hours\n- Ticket open longer than 48 hours\n- SLA breach window is near\n- No owner assigned"
+          },
+          {
+            "type": "TextBlock",
+            "weight": "Bolder",
+            "text": "Business Impact"
+          },
+          {
+            "type": "TextBlock",
+            "wrap": true,
+            "text": "Potential customer escalation and SLA breach for Gold customer and approximately INR 850,000 revenue at risk."
+          },
+          {
+            "type": "TextBlock",
+            "weight": "Bolder",
+            "text": "Recommended Action"
+          },
+          {
+            "type": "TextBlock",
+            "wrap": true,
+            "text": "Assign Operations Manager as accountable owner within 2 hour(s), send a reviewed customer update within 2 hour(s), and monitor the case until risk falls below Medium."
+          }
+        ],
+        "actions": [
+          {
+            "type": "Action.Submit",
+            "title": "Approve Reviewed Response",
+            "data": {
+              "action": "approve_response",
+              "caseId": "BKG-10291"
+            }
+          },
+          {
+            "type": "Action.Submit",
+            "title": "Assign Owner",
+            "data": {
+              "action": "assign_owner",
+              "caseId": "BKG-10291",
+              "ownerRole": "Operations Manager"
+            }
+          },
+          {
+            "type": "Action.Submit",
+            "title": "Mark Escalation Avoided",
+            "data": {
+              "action": "feedback",
+              "caseId": "BKG-10291",
+              "verdict": "escalation_avoided"
+            }
+          },
+          {
+            "type": "Action.Submit",
+            "title": "View Details",
+            "data": {
+              "action": "view_details",
+              "caseId": "BKG-10291"
+            }
+          }
+        ]
+      },
+      "requiresHumanApproval": true
+    }
+  },
+  {
+    "inputCaseId": "PRJ-20444",
+    "analysis": {
+      "caseId": "PRJ-20444",
+      "customer": "Northstar Retail",
+      "riskScore": 8,
+      "riskLevel": "Low",
+      "confidence": 89,
+      "dataCompleteness": 100,
+      "scoreBreakdown": [
+        {
+          "signal": "Operational delay detected",
+          "weight": 8,
+          "source": "ERP",
+          "evidence": "Delay is 2 day(s)"
+        }
+      ],
+      "signals": [
+        "Operational delay detected"
+      ],
+      "recommendation": "No immediate action required; continue normal monitoring.",
+      "humanApprovalRequired": true,
+      "alertRequired": false,
+      "alertReason": null,
+      "riskMovement": {
+        "previousScore": 41,
+        "currentScore": 8,
+        "delta": -33,
+        "previousLevel": "Medium",
+        "currentLevel": "Low",
+        "crossedAlertThreshold": false,
+        "whatChanged": [
+          "Risk reduced by 33 points since the last scan",
+          "Customer acknowledged revised schedule",
+          "No new negative communication detected"
+        ]
+      },
+      "businessImpactSummary": {
+        "customerTier": "Strategic",
+        "revenueAtRisk": 250000,
+        "slaBreachRisk": "Medium",
+        "impactStatement": "Minor schedule pressure for Strategic customer and approximately INR 250,000 revenue at risk.",
+        "ignoredOutcome": "Normal monitoring is enough unless new negative signals appear."
+      },
+      "ownerRecommendation": {
+        "ownerRole": "Project Manager",
+        "actionDue": "Within 8 hour(s)",
+        "customerUpdateDue": "Within 24 hour(s)",
+        "escalationPath": "Project Manager -> Program Lead"
+      },
+      "timeline": [
+        {
+          "time": "Day 1 14:00",
+          "event": "Revised project note published.",
+          "source": "SharePoint"
+        },
+        {
+          "time": "Day 2 09:30",
+          "event": "Customer acknowledged revised schedule.",
+          "source": "Outlook"
+        }
+      ],
+      "metadata": {
+        "scoringVersion": "business-value-rule-engine-v2",
+        "previousRiskScore": 41,
+        "latestEvent": "Project manager updated delivery note, customer acknowledged revised schedule.",
+        "businessImpact": "Minor schedule pressure",
+        "sourceSystems": [
+          "Outlook",
+          "Ticketing",
+          "SharePoint"
+        ]
+      }
+    },
+    "explanation": "Northstar Retail has low escalation risk because Sentinel AI detected Operational delay detected. Risk moved from 41 to 8 (-33). Key change: Risk reduced by 33 points since the last scan. Business impact: Minor schedule pressure for Strategic customer and approximately INR 250,000 revenue at risk. Recommended action: No immediate action required; continue normal monitoring.",
+    "action": {
+      "actionType": "DASHBOARD_ONLY",
+      "summary": {
+        "caseId": "PRJ-20444",
+        "customer": "Northstar Retail",
+        "riskScore": 8,
+        "riskLevel": "Low",
+        "confidence": 89,
+        "riskDelta": -33,
+        "whatChanged": [
+          "Risk reduced by 33 points since the last scan",
+          "Customer acknowledged revised schedule",
+          "No new negative communication detected"
+        ],
+        "businessImpact": {
+          "customerTier": "Strategic",
+          "revenueAtRisk": 250000,
+          "slaBreachRisk": "Medium",
+          "impactStatement": "Minor schedule pressure for Strategic customer and approximately INR 250,000 revenue at risk.",
+          "ignoredOutcome": "Normal monitoring is enough unless new negative signals appear."
+        },
+        "ownerRecommendation": {
+          "ownerRole": "Project Manager",
+          "actionDue": "Within 8 hour(s)",
+          "customerUpdateDue": "Within 24 hour(s)",
+          "escalationPath": "Project Manager -> Program Lead"
+        },
+        "recommendation": "No immediate action required; continue normal monitoring."
+      },
+      "message": "Risk is below alert threshold. Keep it on dashboard monitoring."
+    }
+  },
+  {
+    "inputCaseId": "SUP-77881",
+    "analysis": {
+      "caseId": "SUP-77881",
+      "customer": "GreenField Pharma",
+      "riskScore": 90,
+      "riskLevel": "Critical",
+      "confidence": 92,
+      "dataCompleteness": 100,
+      "scoreBreakdown": [
+        {
+          "signal": "Repeated customer follow-up",
+          "weight": 15,
+          "source": "Outlook",
+          "evidence": "5 customer emails/follow-ups detected"
+        },
+        {
+          "signal": "Escalated customer sentiment",
+          "weight": 20,
+          "source": "Outlook/Teams",
+          "evidence": "Customer tone indicates escalation or leadership involvement"
+        },
+        {
+          "signal": "Operational delay above threshold",
+          "weight": 17,
+          "source": "ERP",
+          "evidence": "Delay is 5 days"
+        },
+        {
+          "signal": "No customer response within 24 hours",
+          "weight": 13,
+          "source": "Outlook/Ticketing",
+          "evidence": "Last response was 48 hours ago"
+        },
+        {
+          "signal": "Ticket open longer than 48 hours",
+          "weight": 12,
+          "source": "Ticketing",
+          "evidence": "Ticket age is 72 hours"
+        },
+        {
+          "signal": "SLA breach window is near",
+          "weight": 8,
+          "source": "SLA System",
+          "evidence": "SLA breach expected in 3 hours"
+        },
+        {
+          "signal": "No owner assigned",
+          "weight": 5,
+          "source": "Ticketing/ERP",
+          "evidence": "No accountable owner assigned to the case"
+        }
+      ],
+      "signals": [
+        "Repeated customer follow-up",
+        "Escalated customer sentiment",
+        "Operational delay above threshold",
+        "No customer response within 24 hours",
+        "Ticket open longer than 48 hours",
+        "SLA breach window is near",
+        "No owner assigned"
+      ],
+      "recommendation": "Escalate to VP Customer Operations immediately, assign an owner, send a reviewed customer update within 1 hour(s), and start SLA recovery actions.",
+      "humanApprovalRequired": true,
+      "alertRequired": true,
+      "alertReason": "Risk moved from 78 to 90 and is now Critical.",
+      "riskMovement": {
+        "previousScore": 78,
+        "currentScore": 90,
+        "delta": 12,
+        "previousLevel": "High",
+        "currentLevel": "Critical",
+        "crossedAlertThreshold": false,
+        "whatChanged": [
+          "Risk increased by 12 points since the last scan",
+          "Customer director copied leadership",
+          "SLA breach window reduced to 3 hours",
+          "No owner assigned after 72 hours",
+          "Escalated sentiment detected",
+          "Ownership gap still exists; no accountable owner is assigned"
+        ]
+      },
+      "businessImpactSummary": {
+        "customerTier": "Platinum",
+        "revenueAtRisk": 2200000,
+        "slaBreachRisk": "Critical",
+        "impactStatement": "High-value customer escalation likely for Platinum customer and approximately INR 2,200,000 revenue at risk.",
+        "ignoredOutcome": "If ignored, escalation to leadership or SLA breach is likely in the current operating window."
+      },
+      "ownerRecommendation": {
+        "ownerRole": "VP Customer Operations",
+        "actionDue": "Within 1 hour(s)",
+        "customerUpdateDue": "Within 1 hour(s)",
+        "escalationPath": "VP Customer Operations -> CIO/COO"
+      },
+      "timeline": [
+        {
+          "time": "Day 1 08:45",
+          "event": "Urgent support case opened for regulated customer.",
+          "source": "Ticketing"
+        },
+        {
+          "time": "Day 2 15:20",
+          "event": "Internal team flagged uncertainty on ownership.",
+          "source": "Teams"
+        },
+        {
+          "time": "Today 09:40",
+          "event": "Customer director copied leadership and requested management intervention.",
+          "source": "Outlook"
+        },
+        {
+          "time": "Today 10:15",
+          "event": "SLA breach window reduced to 3 hours; Sentinel AI marked Critical.",
+          "source": "SLA System"
+        }
+      ],
+      "metadata": {
+        "scoringVersion": "business-value-rule-engine-v2",
+        "previousRiskScore": 78,
+        "latestEvent": "Customer director copied leadership and requested immediate management intervention.",
+        "businessImpact": "High-value customer escalation likely",
+        "sourceSystems": [
+          "Outlook",
+          "Teams",
+          "Ticketing",
+          "ERP"
+        ]
+      }
+    },
+    "explanation": "GreenField Pharma has critical escalation risk because Sentinel AI detected Repeated customer follow-up, Escalated customer sentiment, Operational delay above threshold. Risk moved from 78 to 90 (+12). Key change: Risk increased by 12 points since the last scan. Business impact: High-value customer escalation likely for Platinum customer and approximately INR 2,200,000 revenue at risk. Recommended action: Escalate to VP Customer Operations immediately, assign an owner, send a reviewed customer update within 1 hour(s), and start SLA recovery actions.",
+    "action": {
+      "actionType": "TEAMS_ALERT_CARD",
+      "summary": {
+        "caseId": "SUP-77881",
+        "customer": "GreenField Pharma",
+        "riskScore": 90,
+        "riskLevel": "Critical",
+        "confidence": 92,
+        "riskDelta": 12,
+        "whatChanged": [
+          "Risk increased by 12 points since the last scan",
+          "Customer director copied leadership",
+          "SLA breach window reduced to 3 hours",
+          "No owner assigned after 72 hours",
+          "Escalated sentiment detected",
+          "Ownership gap still exists; no accountable owner is assigned"
+        ],
+        "businessImpact": {
+          "customerTier": "Platinum",
+          "revenueAtRisk": 2200000,
+          "slaBreachRisk": "Critical",
+          "impactStatement": "High-value customer escalation likely for Platinum customer and approximately INR 2,200,000 revenue at risk.",
+          "ignoredOutcome": "If ignored, escalation to leadership or SLA breach is likely in the current operating window."
+        },
+        "ownerRecommendation": {
+          "ownerRole": "VP Customer Operations",
+          "actionDue": "Within 1 hour(s)",
+          "customerUpdateDue": "Within 1 hour(s)",
+          "escalationPath": "VP Customer Operations -> CIO/COO"
+        },
+        "recommendation": "Escalate to VP Customer Operations immediately, assign an owner, send a reviewed customer update within 1 hour(s), and start SLA recovery actions."
+      },
+      "payload": {
+        "type": "AdaptiveCard",
+        "version": "1.5",
+        "body": [
+          {
+            "type": "TextBlock",
+            "size": "Large",
+            "weight": "Bolder",
+            "text": "Sentinel AI - High Escalation Risk Detected"
+          },
+          {
+            "type": "FactSet",
+            "facts": [
+              {
+                "title": "Customer",
+                "value": "GreenField Pharma"
+              },
+              {
+                "title": "Case ID",
+                "value": "SUP-77881"
+              },
+              {
+                "title": "Risk Score",
+                "value": "90"
+              },
+              {
+                "title": "Risk Movement",
+                "value": "78 -> 90 (+12)"
+              },
+              {
+                "title": "Risk Level",
+                "value": "Critical"
+              },
+              {
+                "title": "Confidence",
+                "value": "92%"
+              },
+              {
+                "title": "Customer Tier",
+                "value": "Platinum"
+              },
+              {
+                "title": "Revenue at Risk",
+                "value": "INR 2,200,000"
+              },
+              {
+                "title": "Recommended Owner",
+                "value": "VP Customer Operations"
+              },
+              {
+                "title": "Action Due",
+                "value": "Within 1 hour(s)"
+              },
+              {
+                "title": "Customer Update Due",
+                "value": "Within 1 hour(s)"
+              },
+              {
+                "title": "Human Approval",
+                "value": "Required"
+              }
+            ]
+          },
+          {
+            "type": "TextBlock",
+            "weight": "Bolder",
+            "text": "What Changed Since Last Scan"
+          },
+          {
+            "type": "TextBlock",
+            "wrap": true,
+            "text": "- Risk increased by 12 points since the last scan\n- Customer director copied leadership\n- SLA breach window reduced to 3 hours\n- No owner assigned after 72 hours\n- Escalated sentiment detected\n- Ownership gap still exists; no accountable owner is assigned"
+          },
+          {
+            "type": "TextBlock",
+            "weight": "Bolder",
+            "text": "Detected Signals"
+          },
+          {
+            "type": "TextBlock",
+            "wrap": true,
+            "text": "- Repeated customer follow-up\n- Escalated customer sentiment\n- Operational delay above threshold\n- No customer response within 24 hours\n- Ticket open longer than 48 hours\n- SLA breach window is near\n- No owner assigned"
+          },
+          {
+            "type": "TextBlock",
+            "weight": "Bolder",
+            "text": "Business Impact"
+          },
+          {
+            "type": "TextBlock",
+            "wrap": true,
+            "text": "High-value customer escalation likely for Platinum customer and approximately INR 2,200,000 revenue at risk."
+          },
+          {
+            "type": "TextBlock",
+            "weight": "Bolder",
+            "text": "Recommended Action"
+          },
+          {
+            "type": "TextBlock",
+            "wrap": true,
+            "text": "Escalate to VP Customer Operations immediately, assign an owner, send a reviewed customer update within 1 hour(s), and start SLA recovery actions."
+          }
+        ],
+        "actions": [
+          {
+            "type": "Action.Submit",
+            "title": "Approve Reviewed Response",
+            "data": {
+              "action": "approve_response",
+              "caseId": "SUP-77881"
+            }
+          },
+          {
+            "type": "Action.Submit",
+            "title": "Assign Owner",
+            "data": {
+              "action": "assign_owner",
+              "caseId": "SUP-77881",
+              "ownerRole": "VP Customer Operations"
+            }
+          },
+          {
+            "type": "Action.Submit",
+            "title": "Mark Escalation Avoided",
+            "data": {
+              "action": "feedback",
+              "caseId": "SUP-77881",
+              "verdict": "escalation_avoided"
+            }
+          },
+          {
+            "type": "Action.Submit",
+            "title": "View Details",
+            "data": {
+              "action": "view_details",
+              "caseId": "SUP-77881"
+            }
+          }
+        ]
+      },
+      "requiresHumanApproval": true
+    }
+  },
+  {
+    "inputCaseId": "BKG-11820",
+    "analysis": {
+      "caseId": "BKG-11820",
+      "customer": "BlueHarbor Imports",
+      "riskScore": 0,
+      "riskLevel": "Low",
+      "confidence": 86,
+      "dataCompleteness": 100,
+      "scoreBreakdown": [],
+      "signals": [],
+      "recommendation": "No immediate action required; continue normal monitoring.",
+      "humanApprovalRequired": true,
+      "alertRequired": false,
+      "alertReason": null,
+      "riskMovement": {
+        "previousScore": 12,
+        "currentScore": 0,
+        "delta": -12,
+        "previousLevel": "Low",
+        "currentLevel": "Low",
+        "crossedAlertThreshold": false,
+        "whatChanged": [
+          "Risk reduced by 12 points since the last scan",
+          "Customer sentiment stayed positive",
+          "No delay detected"
+        ]
+      },
+      "businessImpactSummary": {
+        "customerTier": "Standard",
+        "revenueAtRisk": 50000,
+        "slaBreachRisk": "Low",
+        "impactStatement": "No immediate escalation risk for Standard customer and approximately INR 50,000 revenue at risk.",
+        "ignoredOutcome": "Normal monitoring is enough unless new negative signals appear."
+      },
+      "ownerRecommendation": {
+        "ownerRole": "Current Case Owner",
+        "actionDue": "Within 24 hour(s)",
+        "customerUpdateDue": "Within 48 hour(s)",
+        "escalationPath": "Support Coordinator -> Support Lead"
+      },
+      "timeline": [
+        {
+          "time": "Day 1 11:00",
+          "event": "Customer thanked support for update.",
+          "source": "Outlook"
+        },
+        {
+          "time": "Today 10:15",
+          "event": "Normal monitoring continued; no alert triggered.",
+          "source": "Sentinel AI"
+        }
+      ],
+      "metadata": {
+        "scoringVersion": "business-value-rule-engine-v2",
+        "previousRiskScore": 12,
+        "latestEvent": "Customer thanked support team for latest update.",
+        "businessImpact": "No immediate escalation risk",
+        "sourceSystems": [
+          "Outlook",
+          "ERP"
+        ]
+      }
+    },
+    "explanation": "No major escalation signals were detected from the available enterprise data.",
+    "action": {
+      "actionType": "DASHBOARD_ONLY",
+      "summary": {
+        "caseId": "BKG-11820",
+        "customer": "BlueHarbor Imports",
+        "riskScore": 0,
+        "riskLevel": "Low",
+        "confidence": 86,
+        "riskDelta": -12,
+        "whatChanged": [
+          "Risk reduced by 12 points since the last scan",
+          "Customer sentiment stayed positive",
+          "No delay detected"
+        ],
+        "businessImpact": {
+          "customerTier": "Standard",
+          "revenueAtRisk": 50000,
+          "slaBreachRisk": "Low",
+          "impactStatement": "No immediate escalation risk for Standard customer and approximately INR 50,000 revenue at risk.",
+          "ignoredOutcome": "Normal monitoring is enough unless new negative signals appear."
+        },
+        "ownerRecommendation": {
+          "ownerRole": "Current Case Owner",
+          "actionDue": "Within 24 hour(s)",
+          "customerUpdateDue": "Within 48 hour(s)",
+          "escalationPath": "Support Coordinator -> Support Lead"
+        },
+        "recommendation": "No immediate action required; continue normal monitoring."
+      },
+      "message": "Risk is below alert threshold. Keep it on dashboard monitoring."
+    }
+  },
+  {
+    "inputCaseId": "INC-44019",
+    "analysis": {
+      "caseId": "INC-44019",
+      "customer": "MetroLine Services",
+      "riskScore": 60,
+      "riskLevel": "Medium",
+      "confidence": 86,
+      "dataCompleteness": 100,
+      "scoreBreakdown": [
+        {
+          "signal": "Repeated customer follow-up",
+          "weight": 15,
+          "source": "Outlook",
+          "evidence": "4 customer emails/follow-ups detected"
+        },
+        {
+          "signal": "Negative customer sentiment",
+          "weight": 17,
+          "source": "Outlook/Teams",
+          "evidence": "Customer tone is negative"
+        },
+        {
+          "signal": "Operational delay detected",
+          "weight": 8,
+          "source": "ERP",
+          "evidence": "Delay is 1 day(s)"
+        },
+        {
+          "signal": "Ticket open longer than 48 hours",
+          "weight": 12,
+          "source": "Ticketing",
+          "evidence": "Ticket age is 60 hours"
+        },
+        {
+          "signal": "SLA breach window is near",
+          "weight": 8,
+          "source": "SLA System",
+          "evidence": "SLA breach expected in 10 hours"
+        }
+      ],
+      "signals": [
+        "Repeated customer follow-up",
+        "Negative customer sentiment",
+        "Operational delay detected",
+        "Ticket open longer than 48 hours",
+        "SLA breach window is near"
+      ],
+      "recommendation": "Monitor on dashboard, confirm ownership, and prepare customer update if risk increases.",
+      "humanApprovalRequired": true,
+      "alertRequired": false,
+      "alertReason": null,
+      "riskMovement": {
+        "previousScore": 52,
+        "currentScore": 60,
+        "delta": 8,
+        "previousLevel": "Medium",
+        "currentLevel": "Medium",
+        "crossedAlertThreshold": false,
+        "whatChanged": [
+          "Risk increased by 8 points since the last scan",
+          "Ticket age crossed 48-hour threshold",
+          "SLA breach window reduced to 10 hours",
+          "Negative customer sentiment persists",
+          "SLA breach window is now 10 hours"
+        ]
+      },
+      "businessImpactSummary": {
+        "customerTier": "Gold",
+        "revenueAtRisk": 600000,
+        "slaBreachRisk": "High",
+        "impactStatement": "Risk of internal coordination failure for Gold customer and approximately INR 600,000 revenue at risk.",
+        "ignoredOutcome": "If ignored, risk can increase if response delay, ownership gap, or SLA pressure worsens."
+      },
+      "ownerRecommendation": {
+        "ownerRole": "Service Desk Lead + Operations Manager",
+        "actionDue": "Within 4 hour(s)",
+        "customerUpdateDue": "Within 4 hour(s)",
+        "escalationPath": "Service Desk Lead -> Operations Manager"
+      },
+      "timeline": [
+        {
+          "time": "Day 1 13:40",
+          "event": "Internal team discussed ownership uncertainty.",
+          "source": "Teams"
+        },
+        {
+          "time": "Day 2 17:00",
+          "event": "Service Desk Lead was assigned as ticket owner.",
+          "source": "Ticketing"
+        },
+        {
+          "time": "Today 10:15",
+          "event": "SLA breach window reduced to 10 hours.",
+          "source": "SLA System"
+        }
+      ],
+      "metadata": {
+        "scoringVersion": "business-value-rule-engine-v2",
+        "previousRiskScore": 52,
+        "latestEvent": "Internal Teams thread indicates uncertainty on ownership, but ticket owner is assigned.",
+        "businessImpact": "Risk of internal coordination failure",
+        "sourceSystems": [
+          "Teams",
+          "Ticketing"
+        ]
+      }
+    },
+    "explanation": "MetroLine Services has medium escalation risk because Sentinel AI detected Repeated customer follow-up, Negative customer sentiment, Operational delay detected. Risk moved from 52 to 60 (+8). Key change: Risk increased by 8 points since the last scan. Business impact: Risk of internal coordination failure for Gold customer and approximately INR 600,000 revenue at risk. Recommended action: Monitor on dashboard, confirm ownership, and prepare customer update if risk increases.",
+    "action": {
+      "actionType": "DASHBOARD_ONLY",
+      "summary": {
+        "caseId": "INC-44019",
+        "customer": "MetroLine Services",
+        "riskScore": 60,
+        "riskLevel": "Medium",
+        "confidence": 86,
+        "riskDelta": 8,
+        "whatChanged": [
+          "Risk increased by 8 points since the last scan",
+          "Ticket age crossed 48-hour threshold",
+          "SLA breach window reduced to 10 hours",
+          "Negative customer sentiment persists",
+          "SLA breach window is now 10 hours"
+        ],
+        "businessImpact": {
+          "customerTier": "Gold",
+          "revenueAtRisk": 600000,
+          "slaBreachRisk": "High",
+          "impactStatement": "Risk of internal coordination failure for Gold customer and approximately INR 600,000 revenue at risk.",
+          "ignoredOutcome": "If ignored, risk can increase if response delay, ownership gap, or SLA pressure worsens."
+        },
+        "ownerRecommendation": {
+          "ownerRole": "Service Desk Lead + Operations Manager",
+          "actionDue": "Within 4 hour(s)",
+          "customerUpdateDue": "Within 4 hour(s)",
+          "escalationPath": "Service Desk Lead -> Operations Manager"
+        },
+        "recommendation": "Monitor on dashboard, confirm ownership, and prepare customer update if risk increases."
+      },
+      "message": "Risk is below alert threshold. Keep it on dashboard monitoring."
+    }
+  }
+]

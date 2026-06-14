@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentinel AI - Microsoft Integration Readiness</title>
+  <style>
+    :root { color-scheme: dark; --bg:#07111f; --panel:#0d1b2f; --panel2:#112946; --text:#eef6ff; --muted:#9fb4d0; --accent:#5eead4; --warn:#fbbf24; --bad:#fb7185; --good:#86efac; --line:#233b5e; }
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at top left,#113862 0,#07111f 36%,#030712 100%);color:var(--text)}
+    header{padding:36px 40px 22px;border-bottom:1px solid var(--line)}
+    h1{margin:0;font-size:36px;letter-spacing:-.04em}.tag{color:var(--accent);font-weight:700;margin-top:8px}.muted{color:var(--muted)}
+    main{padding:24px 40px 48px;display:grid;gap:18px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.two{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    .card{background:linear-gradient(180deg,rgba(17,41,70,.96),rgba(13,27,47,.96));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 70px rgba(0,0,0,.28)}
+    .metric{font-size:34px;font-weight:800}.label{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--accent);background:#09231f;margin:4px 6px 4px 0;font-size:13px}.warn{color:var(--warn)}.good{color:var(--good)}.bad{color:var(--bad)}
+    button{background:var(--accent);color:#001014;border:0;padding:11px 14px;border-radius:12px;font-weight:800;cursor:pointer;margin:4px 8px 4px 0}button.secondary{background:#1e3554;color:var(--text);border:1px solid var(--line)}
+    pre{white-space:pre-wrap;word-break:break-word;background:#04101d;border:1px solid var(--line);padding:16px;border-radius:14px;max-height:440px;overflow:auto}.list{display:grid;gap:10px}.item{border-left:3px solid var(--accent);padding:10px 12px;background:rgba(255,255,255,.03);border-radius:10px}.small{font-size:13px}.status{font-weight:800}
+    @media(max-width:980px){.grid,.two{grid-template-columns:1fr}header,main{padding-left:18px;padding-right:18px}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Sentinel AI Microsoft Evidence Center</h1>
+  <h2 style="margin:8px 0 0;color:#5eead4">Microsoft Integration Readiness v0.8</h2>
+  <div class="tag">v0.8: From working MVP to Microsoft 365 + Azure tenant readiness</div>
+  <p class="muted">This page is for judges and architects: it shows exactly how the local agent maps to Microsoft 365 Agents Toolkit, Graph, Entra ID, Azure Key Vault, Azure Monitor, and Teams action workflows.</p>
+</header>
+<main>
+  <section class="grid" id="metrics">
+    <div class="card"><div class="label">MVP Assets</div><div class="metric" id="assetScore">--</div><div class="muted">Backend, dashboard, agent assets</div></div>
+    <div class="card"><div class="label">Live Tenant Config</div><div class="metric" id="envScore">--</div><div class="muted">Env vars for Graph/Azure</div></div>
+    <div class="card"><div class="label">Submission Decision</div><div class="metric good" id="decision">--</div><div class="muted">Hackathon go/no-go</div></div>
+    <div class="card"><div class="label">Real-Time Path</div><div class="metric">3</div><div class="muted">15-min scan, Graph webhook, delta fallback</div></div>
+  </section>
+
+  <section class="card">
+    <h2>What this proves</h2>
+    <span class="pill">Microsoft 365 agent surface</span><span class="pill">Graph event path</span><span class="pill">Teams action card</span><span class="pill">Entra/RBAC plan</span><span class="pill">Key Vault plan</span><span class="pill">Azure Monitor plan</span><span class="pill">Human approval</span><span class="pill">Audit trail</span>
+    <p class="muted">The MVP remains deterministic and stable. Live Microsoft tenant integration is intentionally separated as a deployable path so the demo does not break under tenant-permission risk.</p>
+    <button onclick="loadReadiness()">Load Readiness</button>
+    <button class="secondary" onclick="loadPlan()">Tenant Setup Plan</button>
+    <button class="secondary" onclick="loadGraph()">Graph Subscription Template</button>
+    <button class="secondary" onclick="loadGoNoGo()">Final Go/No-Go</button>
+  </section>
+
+  <section class="two">
+    <div class="card">
+      <h2>Senior-lead interpretation</h2>
+      <div class="list">
+        <div class="item"><b>Do now:</b> submit stable MVP with strong Microsoft integration evidence.</div>
+        <div class="item"><b>Do if time:</b> deploy backend to Azure and connect Microsoft 365 Agents Toolkit action contract.</div>
+        <div class="item"><b>Do not do now:</b> rebuild the frontend in React, expand domains, or promise perfect prediction.</div>
+        <div class="item"><b>Say:</b> Microsoft Copilot provides the platform; Sentinel AI extends it into a specialized predictive escalation workflow.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Live integration checklist</h2>
+      <div id="envList" class="list small muted">Click Load Readiness.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>API response</h2>
+    <pre id="out">Click a button to load Microsoft readiness evidence.</pre>
+  </section>
+</main>
+<script>
+const q = (id)=>document.getElementById(id);
+async function getJson(url){ const r = await fetch(url); if(!r.ok) throw new Error(url+' '+r.status); return await r.json(); }
+function show(obj){ q('out').textContent = JSON.stringify(obj,null,2); }
+async function loadReadiness(){
+  const data = await getJson('/api/microsoft/integration-readiness?role=Manager'); show(data);
+  q('assetScore').textContent = data.readinessScores.mvpAssetReadiness + '%';
+  q('envScore').textContent = data.readinessScores.liveTenantConfiguration + '%';
+  q('decision').textContent = data.goNoGo.hackathonSubmission;
+  q('envList').innerHTML = data.environmentChecklist.map(x => `<div class="item"><span class="status ${x.present?'good':'warn'}">${x.present?'READY':'PENDING'}</span> <b>${x.name}</b><br><span class="muted">${x.purpose}</span></div>`).join('');
+}
+async function loadPlan(){ show(await getJson('/api/microsoft/tenant-setup-plan?role=Manager')); }
+async function loadGraph(){ show(await getJson('/api/microsoft/graph-subscription-template?role=Manager')); }
+async function loadGoNoGo(){ show(await getJson('/api/microsoft/final-go-no-go?role=Manager')); }
+loadReadiness().catch(err => q('out').textContent = err.message);
+</script>
+</body>
+</html>

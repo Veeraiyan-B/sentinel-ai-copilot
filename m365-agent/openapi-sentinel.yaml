@@ -1,0 +1,117 @@
+openapi: 3.0.3
+info:
+  title: Sentinel AI API
+  version: 0.6.0
+  description: Predictive escalation agent API for Microsoft 365 enterprise operations. v0.6 includes risk movement, business impact, owner due-time, feedback, and evaluation actions.
+servers:
+  - url: https://YOUR-BACKEND.azurewebsites.net
+    description: Azure backend
+  - url: http://127.0.0.1:8000
+    description: Local backend
+paths:
+  /api/dashboard-summary:
+    get:
+      operationId: getDashboardSummary
+      summary: Get Sentinel AI dashboard summary with outcome metrics
+      parameters:
+        - name: role
+          in: query
+          schema: { type: string, default: Manager }
+      responses: { "200": { description: Dashboard summary } }
+  /api/business-value:
+    get:
+      operationId: getBusinessValue
+      summary: Get business-value metrics such as revenue at risk and escalation-prevention candidates
+      parameters:
+        - name: role
+          in: query
+          schema: { type: string, default: Manager }
+      responses: { "200": { description: Business value summary } }
+  /api/evaluation/summary:
+    get:
+      operationId: getEvaluationSummary
+      summary: Get synthetic validation result for the rule-based risk engine
+      parameters:
+        - name: role
+          in: query
+          schema: { type: string, default: Manager }
+      responses: { "200": { description: Evaluation summary } }
+  /api/run-monitoring-cycle:
+    post:
+      operationId: runMonitoringCycle
+      summary: Run the 15-minute monitoring cycle and return risk movements
+      parameters:
+        - name: actor
+          in: query
+          schema: { type: string, default: demo.manager@contoso.com }
+        - name: role
+          in: query
+          schema: { type: string, default: Manager }
+      responses: { "200": { description: Monitoring result } }
+  /api/alerts/preview:
+    get:
+      operationId: previewAlerts
+      summary: Preview Teams alerts for high-risk cases
+      parameters:
+        - name: role
+          in: query
+          schema: { type: string, default: Manager }
+      responses: { "200": { description: Alert preview } }
+  /api/actions/approve:
+    post:
+      operationId: approveAction
+      summary: Record human approval for a recommended action
+      parameters:
+        - name: actor
+          in: query
+          schema: { type: string, default: demo.manager@contoso.com }
+        - name: role
+          in: query
+          schema: { type: string, default: Manager }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [caseId, decision]
+              properties:
+                caseId: { type: string, example: BKG-10291 }
+                decision: { type: string, enum: [approved, rejected], example: approved }
+                notes: { type: string, example: Owner assigned and reviewed response approved. }
+      responses: { "200": { description: Approval recorded } }
+  /api/feedback:
+    post:
+      operationId: recordRiskFeedback
+      summary: Record feedback such as useful, false positive, or escalation avoided
+      parameters:
+        - name: actor
+          in: query
+          schema: { type: string, default: demo.manager@contoso.com }
+        - name: role
+          in: query
+          schema: { type: string, default: Manager }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [caseId, verdict]
+              properties:
+                caseId: { type: string, example: BKG-10291 }
+                verdict:
+                  type: string
+                  enum: [useful, not_useful, false_positive, false_negative, missed_signal, already_handled, escalation_avoided, wrong_reason]
+                  example: escalation_avoided
+                notes: { type: string, example: Proactive action prevented escalation candidate. }
+      responses: { "200": { description: Feedback recorded } }
+  /api/integrations/status:
+    get:
+      operationId: getIntegrationStatus
+      summary: Get Microsoft 365 and Azure integration readiness status
+      parameters:
+        - name: role
+          in: query
+          schema: { type: string, default: Manager }
+      responses: { "200": { description: Integration status } }

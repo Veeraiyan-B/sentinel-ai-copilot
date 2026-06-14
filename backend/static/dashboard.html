@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sentinel AI — Escalation Command Center</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f5a524'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='16' font-weight='900' fill='%231a1205' font-family='Arial'>S</text></svg>">
+<style>
+  :root{
+    --bg:#0e1320; --panel:#161d2e; --panel-2:#1c2438; --line:#2a3450;
+    --ink:#e8edf7; --muted:#93a0bd; --faint:#5f6d8c;
+    --amber:#f5a524; --amber-dim:#b97d12;
+    --red:#ef5350; --green:#34d399; --blue:#5b8def;
+    --crit:#ef5350; --high:#f5a524; --med:#5b8def; --low:#34d399;
+    --radius:14px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+    --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#19233b 0,var(--bg) 55%);
+    color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue)}
+  .wrap{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+
+  /* ---- Left rail ---- */
+  .rail{background:linear-gradient(180deg,#121829,#0c111d);border-right:1px solid var(--line);
+    padding:22px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:18px;overflow-y:auto}
+  .brand{display:flex;align-items:center;gap:11px}
+  .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--amber),#e2761b);
+    display:grid;place-items:center;font-weight:800;color:#1a1205;font-size:15px;letter-spacing:.5px;flex-shrink:0}
+  .brand h1{font-size:15px;margin:0;line-height:1.2}
+  .brand span{font-size:11px;color:var(--muted)}
+  .rail nav{display:flex;flex-direction:column;gap:3px}
+  .rail-section{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--faint);padding:4px 11px 2px;margin-top:6px}
+  .rail nav a{padding:9px 11px;border-radius:9px;color:var(--muted);text-decoration:none;font-size:13.5px;
+    display:flex;align-items:center;gap:9px;transition:.15s}
+  .rail nav a:hover{background:var(--panel-2);color:var(--ink)}
+  .rail nav a.page-link{font-size:12.5px}
+  .rail nav a .dot{width:6px;height:6px;border-radius:50%;background:var(--faint);flex-shrink:0}
+  .rail nav a .icon{font-size:14px;flex-shrink:0}
+  .conn{border:1px solid var(--line);border-radius:11px;padding:12px;background:var(--panel);margin-top:auto}
+  .conn .row{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+  .pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px}
+  .pill.live{background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.35)}
+  .pill.demo{background:rgba(245,165,36,.15);color:var(--amber);border:1px solid rgba(245,165,36,.35)}
+  .conn small{color:var(--faint);font-size:10.5px;display:block;margin-top:7px;word-break:break-all}
+
+  /* ---- Main ---- */
+  .main{padding:26px 30px 60px;max-width:1180px}
+  .topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--amber)}
+  .topbar h2{font-size:27px;margin:4px 0 0;font-weight:800;letter-spacing:-.4px}
+  .topbar p{color:var(--muted);margin:6px 0 0;font-size:13.5px;max-width:560px}
+  .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  select,input[type=text]{background:var(--panel-2);border:1px solid var(--line);color:var(--ink);
+    padding:9px 11px;border-radius:9px;font-size:13px;font-family:inherit}
+  input[type=text]{min-width:210px}
+
+  .btn{border:1px solid var(--line);background:var(--panel-2);color:var(--ink);padding:9px 14px;border-radius:9px;
+    font-size:13px;font-weight:600;cursor:pointer;transition:.15s;font-family:inherit;display:inline-flex;align-items:center;gap:7px}
+  .btn:hover{border-color:var(--amber);color:#fff}
+  .btn.primary{background:linear-gradient(135deg,var(--amber),#e2761b);border:none;color:#1a1205}
+  .btn.primary:hover{filter:brightness(1.07)}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.5;cursor:wait}
+
+  .actionbar{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 24px}
+
+  /* ---- KPI cards ---- */
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-bottom:24px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 15px;position:relative;overflow:hidden}
+  .kpi::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--faint)}
+  .kpi.amber::after{background:var(--amber)} .kpi.red::after{background:var(--red)}
+  .kpi.green::after{background:var(--green)} .kpi.blue::after{background:var(--blue)}
+  .kpi .label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .kpi .val{font-size:30px;font-weight:800;margin-top:9px;font-family:var(--mono);letter-spacing:-1px}
+  .kpi .sub{font-size:11.5px;color:var(--faint);margin-top:4px}
+
+  /* ---- Section cards ---- */
+  .grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:18px}
+  .card h3{margin:0 0 3px;font-size:16px}
+  .card .hint{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+  .card h3 .tag{font-family:var(--mono);font-size:10px;color:var(--amber);border:1px solid var(--amber-dim);
+    padding:2px 7px;border-radius:6px;margin-left:8px;vertical-align:middle;letter-spacing:.5px}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;color:var(--faint);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;
+    padding:0 10px 9px;border-bottom:1px solid var(--line)}
+  td{padding:12px 10px;border-bottom:1px solid rgba(42,52,80,.5);vertical-align:middle}
+  tbody tr{cursor:pointer;transition:.12s}
+  tbody tr:hover{background:var(--panel-2)}
+  .score{font-family:var(--mono);font-weight:700;font-size:15px}
+  .lvl{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.3px}
+  .lvl.Critical{background:rgba(239,83,80,.16);color:var(--crit)}
+  .lvl.High{background:rgba(245,165,36,.16);color:var(--high)}
+  .lvl.Medium{background:rgba(91,141,239,.16);color:var(--med)}
+  .lvl.Low{background:rgba(52,211,153,.16);color:var(--low)}
+
+  .move{display:flex;flex-direction:column;gap:10px}
+  .move .item{border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:var(--panel-2)}
+  .move .item .top{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+  .delta{font-family:var(--mono);font-weight:700;font-size:13px}
+  .delta.up{color:var(--red)} .delta.down{color:var(--green)} .delta.flat{color:var(--faint)}
+  .move .item small{color:var(--muted);font-size:11.5px;display:block;margin-top:5px}
+
+  pre{background:#0b0f1a;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;
+    font-family:var(--mono);font-size:11.5px;color:#bcd;max-height:330px;margin:0}
+  .empty{color:var(--faint);font-size:13px;padding:18px;text-align:center;border:1px dashed var(--line);border-radius:11px}
+
+  .alert{border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:13px 15px;margin-bottom:11px;background:var(--panel-2)}
+  .alert h4{margin:0 0 4px;font-size:14px}
+  .alert .meta{font-size:12px;color:var(--muted)}
+  .alert .approve{margin-top:10px}
+
+  /* steps flow */
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:4px}
+  .step{background:var(--panel-2);border:1px solid var(--line);border-radius:11px;padding:13px;position:relative}
+  .step .n{font-family:var(--mono);font-size:11px;color:var(--amber);font-weight:700}
+  .step h5{margin:7px 0 4px;font-size:13px}
+  .step p{margin:0;font-size:11.5px;color:var(--muted)}
+  .step.active{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+
+  .toast{position:fixed;bottom:24px;right:24px;background:var(--panel);border:1px solid var(--amber);
+    border-radius:11px;padding:13px 17px;font-size:13px;box-shadow:var(--shadow);transform:translateY(80px);
+    opacity:0;transition:.3s;z-index:50;max-width:330px}
+  .toast.show{transform:translateY(0);opacity:1}
+
+  /* overlay scrolls — box height has no cap, never clips content on short viewports */
+  .modal{position:fixed;inset:0;background:rgba(6,9,16,.7);display:none;flex-direction:column;
+    align-items:center;justify-content:flex-start;overflow-y:auto;z-index:60;padding:20px}
+  .modal.show{display:flex}
+  .modal .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:560px;width:100%;
+    padding:24px;max-height:none;margin:auto 0;box-shadow:var(--shadow)}
+  .modal h3{margin:0 0 3px}
+  .modal .close{float:right;cursor:pointer;color:var(--muted);font-size:20px;line-height:1;border:none;background:none}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:13px;margin:14px 0}
+  .kv dt{color:var(--faint)} .kv dd{margin:0;text-align:right;font-weight:600}
+  .sig{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .sig span{font-size:11px;background:var(--panel-2);border:1px solid var(--line);padding:3px 9px;border-radius:7px;color:var(--muted)}
+
+  @media(max-width:980px){
+    .wrap{grid-template-columns:1fr}
+    .rail{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px}
+    .rail nav{flex-direction:row;flex-wrap:wrap;margin:0} .conn{margin:0}
+    .kpis{grid-template-columns:repeat(2,1fr)} .grid2{grid-template-columns:1fr} .flow{grid-template-columns:1fr 1fr}
+    .rail-section{display:none}
+  }
+  @media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.actionbar .btn span{display:none}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- LEFT RAIL -->
+  <aside class="rail">
+    <div class="brand">
+      <div class="logo">SAI</div>
+      <div><h1>Sentinel AI</h1><span>Escalation Command Center</span></div>
+    </div>
+
+    <nav>
+      <div class="rail-section">This page</div>
+      <a href="#overview"><span class="dot"></span>Overview</a>
+      <a href="#flow"><span class="dot"></span>How it works</a>
+      <a href="#cases"><span class="dot"></span>At-risk cases</a>
+      <a href="#movement"><span class="dot"></span>Risk movement</a>
+      <a href="#alerts"><span class="dot"></span>Teams alerts</a>
+      <a href="#audit"><span class="dot"></span>Audit trail</a>
+
+      <div class="rail-section">Other views</div>
+      <a href="/judge" class="page-link"><span class="icon">⚖️</span>Judge Mode</a>
+      <a href="/microsoft" class="page-link"><span class="icon">🔷</span>Microsoft Evidence</a>
+      <a href="/presentation" class="page-link"><span class="icon">📽️</span>Presentation</a>
+      <a href="/submission" class="page-link"><span class="icon">📄</span>Submission</a>
+      <a href="/final" class="page-link"><span class="icon">🏁</span>Final View</a>
+      <a href="/docs" target="_blank" class="page-link"><span class="icon">📖</span>API Docs</a>
+    </nav>
+
+    <div class="conn">
+      <div class="row"><span>Backend</span><span id="connPill" class="pill demo">Demo data</span></div>
+      <small id="connUrl">Checking for live backend…</small>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar" id="overview">
+      <div>
+        <div class="eyebrow">Predictive escalation · Microsoft 365</div>
+        <h2>What changed, what's at risk, who must act</h2>
+        <p>Sentinel AI turns scattered Outlook, Teams, ticket, ERP and SLA signals into one ranked decision — before a customer escalates.</p>
+      </div>
+      <div class="controls">
+        <select id="roleSelect" title="Your role">
+          <option>Manager</option><option>Admin</option><option>OperationsUser</option>
+          <option>ExecutiveViewer</option><option>Auditor</option>
+        </select>
+        <input type="text" id="actorInput" value="demo.manager@contoso.com" title="Acting as" />
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actionbar">
+      <button class="btn primary" id="monitorBtn"><span>▶</span> <span>Run monitoring scan</span></button>
+      <button class="btn" id="refreshBtn"><span>↻</span> <span>Refresh</span></button>
+      <button class="btn" id="alertsBtn"><span>🔔</span> <span>Preview Teams alerts</span></button>
+      <button class="btn" id="auditBtn"><span>📋</span> <span>Show audit log</span></button>
+      <button class="btn" id="resetBtn"><span>⟲</span> <span>Reset demo</span></button>
+    </div>
+
+    <!-- KPIs -->
+    <section class="kpis" id="kpis"></section>
+
+    <!-- FLOW -->
+    <section class="card" id="flow">
+      <h3>How it works <span class="tag">DATA FLOW</span></h3>
+      <p class="hint">The five steps your demo follows. The active step highlights as you click through.</p>
+      <div class="flow" id="flowSteps"></div>
+    </section>
+
+    <div class="grid2">
+      <!-- CASES -->
+      <section class="card" id="cases">
+        <h3>At-risk cases</h3>
+        <p class="hint">Ranked by risk score. Click any row to see why it scored that way.</p>
+        <table>
+          <thead><tr><th>Case</th><th>Customer</th><th>Score</th><th>Level</th><th>Revenue at risk</th></tr></thead>
+          <tbody id="caseRows"></tbody>
+        </table>
+      </section>
+
+      <!-- MOVEMENT -->
+      <section class="card" id="movement">
+        <h3>Risk movement</h3>
+        <p class="hint">Change since the last scan — the heart of "what changed".</p>
+        <div class="move" id="moveList"><div class="empty">Run a monitoring scan to see movement.</div></div>
+      </section>
+    </div>
+
+    <!-- ALERTS -->
+    <section class="card" id="alerts">
+      <h3>Teams alerts awaiting approval</h3>
+      <p class="hint">Sentinel proposes the action; a human approves before anything is sent. Nothing auto-sends to customers.</p>
+      <div id="alertList"><div class="empty">Click "Preview Teams alerts" to generate alert cards for High/Critical cases.</div></div>
+    </section>
+
+    <!-- AUDIT -->
+    <section class="card" id="audit">
+      <h3>Audit trail</h3>
+      <p class="hint">Every scan, alert and approval is logged with who, what and when.</p>
+      <pre id="auditOut">Click "Show audit log" to view recent activity.</pre>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+
+<script>
+const BACKEND_URL = window.SENTINEL_BACKEND || "http://127.0.0.1:8000";
+let LIVE = false;
+const $ = id => document.getElementById(id);
+const inr = n => "₹" + (n||0).toLocaleString("en-IN");
+
+/* ---- Built-in demo dataset ---- */
+const DEMO = {
+  cases:[
+    {caseId:"SUP-77881",customer:"GreenField Pharma",tier:"Platinum",score:96,level:"Critical",prev:78,revenue:2200000,
+     owner:"Unassigned",recommend:"VP Customer Operations",due:"Within 1 hour",confidence:97,
+     signals:["Escalated sentiment","5 follow-ups","48h no response","SLA in 3h","Ticket age 72h","No owner"],
+     latest:"Customer director copied leadership and requested immediate management intervention."},
+    {caseId:"BKG-10291",customer:"OceanEdge Logistics",tier:"Gold",score:87,level:"High",prev:58,revenue:850000,
+     owner:"Unassigned",recommend:"Operations Manager",due:"Within 2 hours",confidence:92,
+     signals:["Negative sentiment","3rd follow-up","Delay 4 days","No response 32h","Ticket age 56h","SLA in 8h","No owner"],
+     latest:"Customer sent third follow-up asking for immediate update on delayed shipment."},
+    {caseId:"ORD-55120",customer:"Vertex Industrial",tier:"Gold",score:64,level:"Medium",prev:60,revenue:430000,
+     owner:"Support Lead",recommend:"Support Lead",due:"Within 6 hours",confidence:81,
+     signals:["2 follow-ups","Delay 2 days","Ticket age 40h"],
+     latest:"Second follow-up received; awaiting parts ETA confirmation."},
+    {caseId:"PRJ-20444",customer:"Northstar Retail",tier:"Strategic",score:38,level:"Low",prev:41,revenue:250000,
+     owner:"Project Manager",recommend:"Project Manager",due:"Within 24 hours",confidence:88,
+     signals:["Customer acknowledged revised schedule"],
+     latest:"Project manager updated delivery note, customer acknowledged revised schedule."},
+    {caseId:"INV-31002",customer:"BlueHarbor Imports",tier:"Standard",score:22,level:"Low",prev:25,revenue:90000,
+     owner:"Billing Desk",recommend:"Billing Desk",due:"Within 48 hours",confidence:90,
+     signals:["No new negative communication"],
+     latest:"Invoice query resolved; customer thanked the team for fast turnaround."}
+  ],
+  audit:[]
+};
+
+/* ---- Backend detection ---- */
+async function detect(){
+  try{
+    const r = await fetch(`${BACKEND_URL}/health`,{signal:AbortSignal.timeout(2500)});
+    if(r.ok){const d=await r.json();LIVE=true;
+      $("connPill").className="pill live";$("connPill").textContent="Live · "+(d.version||"connected");
+      $("connUrl").textContent=BACKEND_URL;return;}
+  }catch(e){}
+  LIVE=false;
+  $("connPill").className="pill demo";$("connPill").textContent="Demo data";
+  $("connUrl").textContent="No live backend — using built-in demo data (all buttons work).";
+}
+
+/* ---- API helper — role from dropdown, overridable ---- */
+async function api(path, opts={}, overrideRole=null){
+  const role = encodeURIComponent(overrideRole || $("roleSelect").value);
+  const actor = encodeURIComponent($("actorInput").value);
+  // Build clean URL without duplicate params
+  const base = `${BACKEND_URL}${path}`;
+  const url = new URL(base);
+  url.searchParams.set("role", overrideRole || $("roleSelect").value);
+  url.searchParams.set("actor", $("actorInput").value);
+  const r = await fetch(url.toString(), {headers:{"Content-Type":"application/json"},...opts});
+  const t = await r.text();
+  let d; try{d=t?JSON.parse(t):{}}catch{d={raw:t}}
+  if(!r.ok) throw new Error(d.detail||`HTTP ${r.status}`);
+  return d;
+}
+
+/* ---- Direct fetch for privilege-escalated calls (Admin/Auditor) ---- */
+async function apiFetch(path, role, opts={}){
+  const url = new URL(`${BACKEND_URL}${path}`);
+  url.searchParams.set("role", role);
+  url.searchParams.set("actor", $("actorInput").value);
+  const r = await fetch(url.toString(), {headers:{"Content-Type":"application/json"},...opts});
+  const t = await r.text();
+  let d; try{d=t?JSON.parse(t):{}}catch{d={raw:t}}
+  if(!r.ok) throw new Error(d.detail||`HTTP ${r.status}`);
+  return d;
+}
+
+/* ---- Toast ---- */
+let toastTimer;
+function toast(msg, isError=false){
+  const t=$("toast");t.textContent=msg;
+  t.style.borderColor=isError?"var(--red)":"var(--amber)";
+  t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3500);
+}
+
+/* ---- Flow steps ---- */
+const STEPS=[
+  {h:"Collect",p:"Pull signals from Outlook, Teams, tickets, ERP, SLA."},
+  {h:"Score",p:"Explainable risk score with reasons, not a black box."},
+  {h:"Detect change",p:"Compare to last scan — what moved and why."},
+  {h:"Propose action",p:"Owner, due time, and a Teams alert card."},
+  {h:"Approve & audit",p:"Human approves; every step is logged."}
+];
+function renderFlow(active=-1){
+  $("flowSteps").innerHTML=STEPS.map((s,i)=>
+    `<div class="step${i===active?' active':''}"><div class="n">0${i+1}</div><h5>${s.h}</h5><p>${s.p}</p></div>`).join("");
+}
+
+/* ---- KPIs ---- */
+function renderKPIs(cases){
+  const crit=cases.filter(c=>c.level==="Critical").length;
+  const high=cases.filter(c=>c.level==="High").length;
+  const rev=cases.filter(c=>["High","Critical"].includes(c.level)).reduce((s,c)=>s+(c.revenue||0),0);
+  $("kpis").innerHTML=`
+    <div class="kpi blue"><div class="label">Cases monitored</div><div class="val">${cases.length}</div><div class="sub">M365 + business signals</div></div>
+    <div class="kpi red"><div class="label">Critical</div><div class="val">${crit}</div><div class="sub">Immediate action</div></div>
+    <div class="kpi amber"><div class="label">High risk</div><div class="val">${high}</div><div class="sub">Manager attention</div></div>
+    <div class="kpi amber"><div class="label">Revenue at risk</div><div class="val" style="font-size:22px">${inr(rev)}</div><div class="sub">High + Critical combined</div></div>
+    <div class="kpi green"><div class="label">Awaiting approval</div><div class="val">${crit+high}</div><div class="sub">Alerts to review</div></div>`;
+}
+
+/* ---- Case table ---- */
+let CURRENT=[];
+function renderCases(cases){
+  CURRENT=cases;
+  $("caseRows").innerHTML=cases.map((c,i)=>`
+    <tr data-i="${i}">
+      <td style="font-family:var(--mono);font-size:12px">${c.caseId}</td>
+      <td>${c.customer}<br><small style="color:var(--faint)">${c.tier||""}</small></td>
+      <td class="score">${c.score}</td>
+      <td><span class="lvl ${c.level}">${c.level}</span></td>
+      <td>${inr(c.revenue)}</td>
+    </tr>`).join("");
+  document.querySelectorAll("#caseRows tr").forEach(tr=>
+    tr.onclick=()=>openCase(CURRENT[+tr.dataset.i]));
+}
+
+/* ---- Case detail modal ---- */
+function openCase(c){
+  const isHighRisk = ["High","Critical"].includes(c.level);
+  $("modalBox").innerHTML=`
+    <button class="close" onclick="$('modal').classList.remove('show')">×</button>
+    <h3>${c.customer} <span class="lvl ${c.level}">${c.level}</span></h3>
+    <p style="margin:2px 0 6px;color:var(--muted);font-size:12.5px">${c.caseId} · score ${c.score} · confidence ${c.confidence||"—"}%</p>
+    <dl class="kv">
+      <dt>Revenue at risk</dt><dd>${inr(c.revenue)}</dd>
+      <dt>Recommended owner</dt><dd>${c.recommend||"—"}</dd>
+      <dt>Action due</dt><dd>${c.due||"—"}</dd>
+      <dt>SLA risk</dt><dd>${c.slaRisk||"—"}</dd>
+    </dl>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 8px"><strong style="color:var(--ink)">Latest event:</strong> ${c.latest||"—"}</p>
+    ${c.whatChanged&&c.whatChanged.length?`<p style="font-size:12px;font-weight:700;color:var(--faint);margin:8px 0 4px">WHAT CHANGED</p><div class="sig">${c.whatChanged.map(x=>`<span>${x}</span>`).join("")}</div>`:""}
+    <p style="font-size:12px;font-weight:700;color:var(--faint);margin:10px 0 4px">WHY THIS SCORE</p>
+    <div class="sig">${(c.signals||[]).map(s=>`<span>${s}</span>`).join("")}</div>
+    ${isHighRisk?`
+    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+      <button class="btn primary" onclick="approve('${c.caseId}')">✓ Approve Teams alert</button>
+      <button class="btn" onclick="markAvoided('${c.caseId}')">✅ Mark escalation avoided</button>
+    </div>`:""}
+  `;
+  $("modal").classList.add("show");
+}
+
+/* ---- Map live API response to UI shape ---- */
+function mapLive(r){
+  const bi = r.businessImpactSummary||{};
+  const or = r.ownerRecommendation||{};
+  const rm = r.riskMovement||{};
+  const md = r.metadata||{};
+  return {
+    caseId:r.caseId, customer:r.customer,
+    tier:bi.customerTier||"",
+    score:r.riskScore, level:r.riskLevel,
+    prev:rm.previousScore||0,
+    revenue:bi.revenueAtRisk||0,
+    slaRisk:bi.slaBreachRisk||"—",
+    recommend:or.ownerRole||"—",
+    due:or.actionDue||"—",          // already a full string e.g. "Within 1 hour(s)"
+    confidence:r.confidence||0,
+    signals:r.signals||[],
+    whatChanged:rm.whatChanged||[],
+    latest:md.latestEvent||""
+  };
+}
+
+/* ---- Load dashboard ---- */
+async function loadDashboard(){
+  renderFlow(0);
+  if(LIVE){
+    try{
+      const d=await api("/api/dashboard-summary");
+      const cases=(d.topRisks||[]).map(mapLive);
+      renderKPIs(cases);renderCases(cases);
+      renderFlow(1);return;
+    }catch(e){toast("Live refresh error: "+e.message,true);}
+  }
+  renderKPIs(DEMO.cases);
+  renderCases([...DEMO.cases].sort((a,b)=>b.score-a.score));
+  renderFlow(1);
+}
+
+/* ---- Run monitoring scan ---- */
+async function runScan(btn){
+  renderFlow(1);btn.disabled=true;
+  const orig=btn.innerHTML;btn.innerHTML="<span>⏳</span> Scanning…";
+  await new Promise(r=>setTimeout(r,600));
+  if(LIVE){
+    try{
+      const d=await api("/api/run-monitoring-cycle",{method:"POST"});
+      renderMovement((d.riskMovements||[]).map(m=>({
+        customer:m.customer,prev:m.previousRiskScore,now:m.newRiskScore,
+        delta:m.delta,what:(m.whatChanged||[]).slice(0,2).join("; ")})));
+      await loadDashboard();
+      toast(`Scan complete · ${d.alertsGenerated||0} alert(s) raised`);
+    }catch(e){toast("Scan error: "+e.message,true);}
+  }else{
+    const moves=DEMO.cases.map(c=>{const d=c.score-c.prev;return{
+      customer:c.customer,prev:c.prev,now:c.score,delta:d,
+      what:d<0?"Risk eased since last scan":d>15?"Sharp rise — new follow-up + SLA pressure":"Stable, minor change"};});
+    renderMovement(moves);
+    DEMO.audit.unshift({t:new Date().toISOString(),actor:$("actorInput").value,
+      action:"MONITORING_SCAN",result:`${DEMO.cases.filter(c=>["High","Critical"].includes(c.level)).length} high/critical found`});
+    renderKPIs(DEMO.cases);renderCases([...DEMO.cases].sort((a,b)=>b.score-a.score));
+    toast(`Scan complete · ${DEMO.cases.filter(c=>["High","Critical"].includes(c.level)).length} alert(s) raised`);
+  }
+  renderFlow(3);btn.disabled=false;btn.innerHTML=orig;
+}
+
+/* ---- Render risk movement ---- */
+function renderMovement(moves){
+  const sorted=[...moves].sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));
+  $("moveList").innerHTML=sorted.map(m=>{
+    const cls=m.delta>0?"up":m.delta<0?"down":"flat";
+    const arrow=m.delta>0?"▲":m.delta<0?"▼":"—";
+    return `<div class="item"><div class="top"><strong>${m.customer}</strong>
+      <span class="delta ${cls}">${arrow} ${m.prev}→${m.now} (${m.delta>0?"+":""}${m.delta})</span></div>
+      <small>${m.what||""}</small></div>`;
+  }).join("")||`<div class="empty">No movement data.</div>`;
+}
+
+/* ---- Preview Teams alerts ---- */
+async function loadAlerts(){
+  renderFlow(3);
+  let alerts=[];
+  if(LIVE){
+    try{
+      const d=await api("/api/alerts/preview");
+      alerts=(d.alerts||[]).map(a=>{
+        const s=(a.action||{}).summary||{};
+        const bi=s.businessImpact||{};
+        return{
+          caseId:a.caseId,
+          customer:s.customer||"",
+          score:s.riskScore||0,
+          level:s.riskLevel||"High",
+          delta:s.riskDelta||0,
+          revenue:bi.revenueAtRisk||0,
+          owner:(s.ownerRecommendation||{}).ownerRole||"—",
+          due:(s.ownerRecommendation||{}).actionDue||"—",
+          what:s.recommendation||(s.whatChanged||[]).slice(0,2).join("; ")||""
+        };
+      });
+    }catch(e){toast("Alert preview error: "+e.message,true);return;}
+  }else{
+    alerts=DEMO.cases.filter(c=>["High","Critical"].includes(c.level)).map(c=>({
+      caseId:c.caseId,customer:c.customer,score:c.score,level:c.level,
+      delta:c.score-c.prev,revenue:c.revenue,owner:c.recommend,due:c.due,what:c.latest
+    }));
+  }
+  if(!alerts.length){$("alertList").innerHTML=`<div class="empty">No High/Critical alerts right now.</div>`;return;}
+  $("alertList").innerHTML=alerts.map(a=>`
+    <div class="alert">
+      <h4>${a.customer} <span class="lvl ${a.level}" style="font-size:10px">${a.level}</span></h4>
+      <div class="meta" style="margin-bottom:6px">
+        ${a.caseId} · score <strong>${a.score}</strong> · delta <strong style="color:${a.delta>0?"var(--red)":"var(--green)"}">+${a.delta}</strong> · ${inr(a.revenue)} at risk
+      </div>
+      <div class="meta" style="color:var(--faint);font-size:11.5px;margin-bottom:4px">Owner: ${a.owner} · Due: ${a.due}</div>
+      <div class="meta" style="margin-bottom:10px">${a.what}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" onclick="approve('${a.caseId}')">✓ Approve &amp; log</button>
+        <button class="btn" onclick="markAvoided('${a.caseId}')">✅ Mark avoided</button>
+      </div>
+    </div>`).join("");
+  toast(`${alerts.length} Teams alert card(s) ready for review`);
+}
+
+/* ---- Approve action (requires Manager or Admin) ---- */
+async function approve(caseId){
+  renderFlow(4);
+  if(LIVE){
+    try{
+      await api("/api/actions/approve",{method:"POST",
+        body:JSON.stringify({caseId,decision:"approved",notes:"Approved from Sentinel AI command center."})});
+    }catch(e){toast("Approve error: "+e.message,true);return;}
+  }else{
+    DEMO.audit.unshift({t:new Date().toISOString(),actor:$("actorInput").value,
+      action:"ALERT_APPROVED",result:`Teams alert approved for ${caseId}`});
+  }
+  $("modal").classList.remove("show");
+  toast(`✓ Approved — ${caseId} logged to audit trail`);
+}
+
+/* ---- Mark escalation avoided (feedback loop) ---- */
+async function markAvoided(caseId){
+  if(LIVE){
+    try{
+      await api("/api/feedback",{method:"POST",
+        body:JSON.stringify({caseId,verdict:"escalation_avoided",
+          notes:"Manager confirmed proactive action prevented escalation."})});
+    }catch(e){toast("Feedback error: "+e.message,true);return;}
+  }else{
+    DEMO.audit.unshift({t:new Date().toISOString(),actor:$("actorInput").value,
+      action:"ESCALATION_AVOIDED",result:`Escalation avoided confirmed for ${caseId}`});
+  }
+  $("modal").classList.remove("show");
+  toast(`✅ Escalation avoided recorded — ${caseId}`);
+}
+
+/* ---- Audit log (requires Auditor role — always use Auditor) ---- */
+async function loadAudit(){
+  let rows=[];
+  if(LIVE){
+    try{
+      // Audit endpoint requires Auditor role — bypass dropdown
+      const d=await apiFetch("/api/audit-logs","Auditor");
+      rows=(d.logs||[]).slice(0,25).map(r=>({
+        t:r.timestamp,actor:r.actor,role:r.role,action:r.action,
+        caseId:r.caseId||"",result:r.result||""
+      }));
+    }catch(e){
+      $("auditOut").textContent="Audit error: "+e.message;
+      toast("Audit error: "+e.message,true);return;
+    }
+  }else{rows=DEMO.audit.slice(0,25);}
+  if(!rows.length){
+    $("auditOut").textContent="No activity yet — run a scan or approve an alert first.";return;
+  }
+  $("auditOut").textContent=rows.map(r=>{
+    const ts=(r.t||"").replace("T"," ").slice(0,19);
+    const who=r.actor+(r.role?` [${r.role}]`:"");
+    const what=r.caseId?`${r.action} / ${r.caseId}`:r.action;
+    return `${ts}  ${who}\n  → ${what}: ${r.result}`;
+  }).join("\n\n");
+  toast(`Showing ${rows.length} audit record(s)`);
+}
+
+/* ---- Reset demo (requires Admin role — always use Admin) ---- */
+async function resetDemo(){
+  if(LIVE){
+    try{
+      // Reset endpoint requires Admin role — bypass dropdown
+      await apiFetch("/api/demo/reset-state","Admin",{method:"POST"});
+      toast("Backend state reset to initial values");
+    }catch(e){toast("Reset error: "+e.message,true);}
+  }
+  DEMO.audit=[];
+  $("moveList").innerHTML=`<div class="empty">Run a monitoring scan to see movement.</div>`;
+  $("alertList").innerHTML=`<div class="empty">Click "Preview Teams alerts" to generate alert cards.</div>`;
+  $("auditOut").textContent='Click "Show audit log" to view recent activity.';
+  renderFlow(0);await loadDashboard();toast("Demo reset to starting state");
+}
+
+/* ---- Wire buttons ---- */
+$("monitorBtn").onclick=e=>runScan(e.currentTarget);
+$("refreshBtn").onclick=async()=>{
+  const b=$("refreshBtn");b.disabled=true;const o=b.innerHTML;b.innerHTML="↻ Refreshing…";
+  await loadDashboard();b.disabled=false;b.innerHTML=o;
+  toast("Dashboard refreshed");
+};
+$("alertsBtn").onclick=loadAlerts;
+$("auditBtn").onclick=loadAudit;
+$("resetBtn").onclick=resetDemo;
+$("roleSelect").onchange=()=>toast("Role: "+$("roleSelect").value+" — click Refresh to apply");
+$("modal").onclick=e=>{if(e.target.id==="modal")$("modal").classList.remove("show");};
+
+(async function init(){renderFlow(0);await detect();await loadDashboard();})();
+</script>
+</body>
+</html>

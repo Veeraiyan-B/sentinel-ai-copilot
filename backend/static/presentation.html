@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentinel AI Presentation Mode</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232f81f7'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='16' font-weight='900' fill='white' font-family='Arial'>S</text></svg>">
+  <style>
+    :root {
+      --bg: #08111f;
+      --panel: rgba(255,255,255,0.08);
+      --panel2: rgba(255,255,255,0.12);
+      --text: #f4f7fb;
+      --muted: #b8c3d5;
+      --accent: #62d0ff;
+      --accent2: #8cffc7;
+      --warn: #ffcf70;
+      --danger: #ff7b93;
+      --line: rgba(255,255,255,0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background: radial-gradient(circle at top left, #143d5d, transparent 36%), radial-gradient(circle at bottom right, #173c31, transparent 32%), var(--bg);
+      color: var(--text);
+    }
+    header {
+      padding: 58px 7vw 34px;
+      display: grid;
+      grid-template-columns: 1.4fr .9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow { color: var(--accent2); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; }
+    h1 { font-size: clamp(48px, 8vw, 86px); line-height: .95; margin: 10px 0; }
+    h2 { margin: 0 0 12px; font-size: 28px; }
+    h3 { margin: 0 0 8px; font-size: 20px; }
+    p { color: var(--muted); line-height: 1.55; }
+    .subtitle { font-size: 24px; color: #eaf4ff; max-width: 820px; }
+    .pillrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .pill { border: 1px solid var(--line); background: var(--panel); padding: 10px 14px; border-radius: 999px; color: #e7f8ff; }
+    .hero-card, .panel, .metric, .timeline-item { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 22px 80px rgba(0,0,0,.22); }
+    .hero-card { padding: 26px; }
+    .score { font-size: 72px; font-weight: 800; color: var(--accent2); line-height: 1; }
+    main { padding: 0 7vw 70px; display: grid; gap: 28px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .panel { padding: 26px; }
+    .metric { padding: 22px; min-height: 160px; }
+    .metric strong { display: block; margin-top: 14px; font-size: 36px; }
+    .muted { color: var(--muted); }
+    .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 20px; }
+    .step { background: var(--panel2); border: 1px solid var(--line); border-radius: 16px; padding: 14px; min-height: 118px; }
+    .step span { display:block; color: var(--accent); font-weight: 800; margin-bottom: 8px; }
+    .timeline { display: grid; gap: 12px; margin-top: 16px; }
+    .timeline-item { padding: 16px 18px; display: grid; grid-template-columns: 110px 1fr auto; gap: 16px; align-items: center; }
+    .badge { border-radius: 999px; padding: 7px 11px; background: rgba(98,208,255,.16); color: var(--accent); font-weight: 700; }
+    .danger { color: var(--danger); }
+    .warn { color: var(--warn); }
+    .ok { color: var(--accent2); }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; overflow: hidden; border-radius: 14px; }
+    th, td { padding: 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--accent); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+    .callout { border-left: 5px solid var(--accent2); background: rgba(140,255,199,.08); padding: 18px 20px; border-radius: 14px; color: #ecfff7; }
+    .demo-actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .demo-actions div { background: var(--panel2); border: 1px solid var(--line); padding: 16px; border-radius: 16px; }
+    footer { padding: 30px 7vw; color: var(--muted); border-top: 1px solid var(--line); }
+    @media (max-width: 980px) { header, .grid3, .grid2, .flow, .demo-actions { grid-template-columns: 1fr; } .timeline-item { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <section>
+      <div class="eyebrow">Microsoft 365 Enterprise Agent</div>
+      <h1>Sentinel AI</h1>
+      <p class="subtitle">Predict customer escalations before they become business failures, then show what changed, what is at risk, and who must act.</p>
+      <div class="pillrow">
+        <div class="pill">Outlook + Teams signals</div>
+        <div class="pill">ERP + Ticket context</div>
+        <div class="pill">15-minute monitoring MVP</div>
+        <div class="pill">Graph webhook production path</div>
+        <div class="pill">Human approval + audit</div>
+        <div class="pill">v0.6 business impact + timeline</div>
+      </div>
+    </section>
+    <aside class="hero-card">
+      <p class="eyebrow">Demo Case</p>
+      <h2>OceanEdge Logistics</h2>
+      <p>Case BKG-10291 moved from 58 Medium to 87 High after a third customer follow-up, SLA window reduced to 8 hours, ticket age crossed 48 hours, and no owner remained assigned.</p>
+      <div class="score">87</div>
+      <p><strong class="danger">High escalation risk</strong> with 89% confidence. Revenue at risk: INR 850,000. Recommended owner: Operations Manager within 2 hours.</p>
+    </aside>
+  </header>
+
+  <main>
+    <section class="grid3">
+      <article class="metric">
+        <h3>Real problem</h3>
+        <p>Enterprise escalations are visible early, but signals are scattered across communication and business systems.</p>
+      </article>
+      <article class="metric">
+        <h3>Agent solution</h3>
+        <p>Sentinel AI correlates signals, calculates explainable risk, and recommends action before escalation.</p>
+      </article>
+      <article class="metric">
+        <h3>Business outcome</h3>
+        <p>Managers see revenue at risk, timeline, owner due time, Teams alerts, feedback, and audited approvals.</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>End-to-End Agent Flow</h2>
+      <p>Use this slide/page to explain that the project is not a generic chatbot. It is a monitored enterprise workflow.</p>
+      <div class="flow">
+        <div class="step"><span>1</span>Microsoft 365 and ERP signals arrive.</div>
+        <div class="step"><span>2</span>Data Collector normalizes case context.</div>
+        <div class="step"><span>3</span>Signal Agent detects risk indicators.</div>
+        <div class="step"><span>4</span>Risk Engine scores, explains change, and estimates business impact.</div>
+        <div class="step"><span>5</span>Action Agent prepares Teams alert.</div>
+        <div class="step"><span>6</span>Human approves and audit records.</div>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <article class="panel">
+        <h2>Real-Time Design</h2>
+        <div class="timeline">
+          <div class="timeline-item"><strong>10:00</strong><span>Case score is 58 Medium.</span><span class="badge">Dashboard</span></div>
+          <div class="timeline-item"><strong>10:15</strong><span>New follow-up arrives, SLA window shrinks, ticket crosses 48 hours, no owner assigned.</span><span class="badge">15-min scan</span></div>
+          <div class="timeline-item"><strong>10:15</strong><span>Risk moves from Medium to High.</span><span class="badge danger">Alert</span></div>
+          <div class="timeline-item"><strong>Prod</strong><span>Graph webhook triggers immediately; delta query is fallback.</span><span class="badge ok">Upgrade</span></div>
+        </div>
+      </article>
+      <article class="panel">
+        <h2>Why This Extends Copilot</h2>
+        <p>Copilot is the platform and productivity layer. Sentinel AI is a specialized business-risk workflow built on Microsoft 365 extensibility.</p>
+        <table>
+          <tr><th>Basic Copilot</th><th>Sentinel AI</th></tr>
+          <tr><td>Answers user prompts</td><td>Monitors cases proactively</td></tr>
+          <tr><td>Summarizes content</td><td>Scores escalation risk and explains what changed since last scan</td></tr>
+          <tr><td>Helps individual users</td><td>Coordinates team action</td></tr>
+          <tr><td>General productivity</td><td>Domain-specific decision intelligence</td></tr>
+        </table>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Demo Sequence For Judges</h2>
+      <div class="demo-actions">
+        <div><strong>1</strong><p>Open dashboard and show risk overview.</p></div>
+        <div><strong>2</strong><p>Reset state and run 15-minute monitoring.</p></div>
+        <div><strong>3</strong><p>Show two alerts: High and Critical.</p></div>
+        <div><strong>4</strong><p>Explain BKG-10291 risk delta, business impact, timeline, and owner due time.</p></div>
+        <div><strong>5</strong><p>Approve action and show audit log.</p></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Final Message</h2>
+      <div class="callout">Current systems report problems after they happen. Sentinel AI gives Microsoft 365 enterprise teams early warning, explainable risk movement, business impact, owner accountability, and a governed action workflow before the escalation happens.</div>
+    </section>
+  </main>
+
+  <footer>Sentinel AI - From Microsoft 365 Signals to Enterprise Foresight</footer>
+</body>
+</html>

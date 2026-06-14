@@ -1,0 +1,355 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sentinel AI Predictive Escalation API",
+    "version": "0.8.0",
+    "description": "API actions for Microsoft 365/Teams agent integration. v0.6 includes risk movement, business impact, owner due-time, feedback, and evaluation actions. Replace the server URL with your deployed Azure backend. v0.8 adds Microsoft agent package readiness and final demo endpoints."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000",
+      "description": "Local development backend"
+    }
+  ],
+  "paths": {
+    "/api/dashboard-summary": {
+      "get": {
+        "operationId": "getDashboardSummary",
+        "summary": "Get Sentinel AI risk dashboard summary with outcome metrics",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Manager"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dashboard summary"
+          }
+        }
+      }
+    },
+    "/api/business-value": {
+      "get": {
+        "operationId": "getBusinessValue",
+        "summary": "Get business value metrics such as revenue at risk and escalation-prevention candidates",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Manager"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Business value summary"
+          }
+        }
+      }
+    },
+    "/api/evaluation/summary": {
+      "get": {
+        "operationId": "getEvaluationSummary",
+        "summary": "Get synthetic validation result for the risk engine",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Manager"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Evaluation summary"
+          }
+        }
+      }
+    },
+    "/api/run-monitoring-cycle": {
+      "post": {
+        "operationId": "runMonitoringCycle",
+        "summary": "Run the 15-minute Sentinel AI monitoring cycle and return risk movements",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Manager"
+            },
+            "required": false
+          },
+          {
+            "name": "actor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "demo.manager@contoso.com"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Monitoring result and generated alerts"
+          }
+        }
+      }
+    },
+    "/api/alerts/preview": {
+      "get": {
+        "operationId": "previewTeamsAlerts",
+        "summary": "Preview Teams Adaptive Card alerts for high-risk cases",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Manager"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Teams alert cards"
+          }
+        }
+      }
+    },
+    "/api/actions/approve": {
+      "post": {
+        "operationId": "approveSentinelAction",
+        "summary": "Record human approval or rejection for a recommended action",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Manager"
+            },
+            "required": false
+          },
+          {
+            "name": "actor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "demo.manager@contoso.com"
+            },
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "caseId",
+                  "decision"
+                ],
+                "properties": {
+                  "caseId": {
+                    "type": "string",
+                    "example": "BKG-10291"
+                  },
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "approved",
+                      "rejected"
+                    ],
+                    "example": "approved"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "example": "Owner assigned and response approved."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Approval recorded"
+          }
+        }
+      }
+    },
+    "/api/feedback": {
+      "post": {
+        "operationId": "recordRiskFeedback",
+        "summary": "Record feedback such as useful, false positive, or escalation avoided",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Manager"
+            },
+            "required": false
+          },
+          {
+            "name": "actor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "demo.manager@contoso.com"
+            },
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "caseId",
+                  "verdict"
+                ],
+                "properties": {
+                  "caseId": {
+                    "type": "string",
+                    "example": "BKG-10291"
+                  },
+                  "verdict": {
+                    "type": "string",
+                    "enum": [
+                      "useful",
+                      "not_useful",
+                      "false_positive",
+                      "false_negative",
+                      "missed_signal",
+                      "already_handled",
+                      "escalation_avoided",
+                      "wrong_reason"
+                    ],
+                    "example": "escalation_avoided"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "example": "Proactive action prevented escalation candidate."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Feedback recorded"
+          }
+        }
+      }
+    },
+    "/api/integrations/status": {
+      "get": {
+        "operationId": "getIntegrationStatus",
+        "summary": "Get Microsoft 365, Graph, Azure integration readiness status",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Manager"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Integration status"
+          }
+        }
+      }
+    },
+    "/api/microsoft/agent-package": {
+      "get": {
+        "operationId": "getMicrosoftAgentPackageReadiness",
+        "summary": "Get Microsoft 365 agent package readiness checklist",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Manager"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Microsoft agent package readiness"
+          }
+        }
+      }
+    },
+    "/api/security/governance-scorecard": {
+      "get": {
+        "operationId": "getSecurityGovernanceScorecard",
+        "summary": "Get enterprise security and governance scorecard",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Manager"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Security and governance scorecard"
+          }
+        }
+      }
+    },
+    "/api/demo/final-bundle": {
+      "get": {
+        "operationId": "getFinalDemoBundle",
+        "summary": "Get final judge demo bundle with Microsoft alignment evidence",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Manager"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Final demo bundle"
+          }
+        }
+      }
+    }
+  }
+}
